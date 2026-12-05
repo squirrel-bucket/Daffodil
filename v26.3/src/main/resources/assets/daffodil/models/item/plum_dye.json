@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "daffodil:item/plum"
+    "layer0": "daffodil:item/plum_dye"
   }
 }

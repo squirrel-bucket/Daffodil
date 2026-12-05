@@ -4,6 +4,7 @@ import com.squirrelbucket.daffodil.client.CustomDyeColors;
 import com.squirrelbucket.daffodil.core.customBlocks.customBannerBlock;
 import com.squirrelbucket.daffodil.core.customBlocks.customWallBannerBlock;
 import com.squirrelbucket.daffodil.core.customBlocks.customBedBlock;
+import com.squirrelbucket.daffodil.core.customBlocks.CustomShulkerBoxBlock;
 import com.squirrelbucket.daffodil.core.customBlocks.customBerryBushBlock;
 import com.squirrelbucket.daffodil.core.customBlocks.HibiscusFlowerBlock;
 import com.squirrelbucket.daffodil.core.plum.PlumSaplingBlock;
@@ -129,6 +130,24 @@ public class ModBlocks {
             () -> new StainedGlassPaneBlock(DyeColor.WHITE, blockProperties("scarlet_stained_glass_pane", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> PLUM_STAINED_GLASS_PANE = BLOCKS.register("plum_stained_glass_pane",
             () -> new StainedGlassPaneBlock(DyeColor.WHITE, blockProperties("plum_stained_glass_pane", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.pick(DyeColor.WHITE)))));
+
+    public static final DeferredHolder<Block, Block> DAFFODIL_CANDLE = BLOCKS.register("daffodil_candle",
+            () -> new CandleBlock(blockProperties("daffodil_candle", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE))));
+    public static final DeferredHolder<Block, Block> BURGUNDY_CANDLE = BLOCKS.register("burgundy_candle",
+            () -> new CandleBlock(blockProperties("burgundy_candle", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE))));
+    public static final DeferredHolder<Block, Block> SCARLET_CANDLE = BLOCKS.register("scarlet_candle",
+            () -> new CandleBlock(blockProperties("scarlet_candle", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE))));
+    public static final DeferredHolder<Block, Block> PLUM_CANDLE = BLOCKS.register("plum_candle",
+            () -> new CandleBlock(blockProperties("plum_candle", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE))));
+
+    public static final DeferredHolder<Block, Block> DAFFODIL_SHULKER_BOX = BLOCKS.register("daffodil_shulker_box",
+            () -> new CustomShulkerBoxBlock(CustomDyeColors.DAFFODIL.getVanillaCarrier(), blockProperties("daffodil_shulker_box", BlockBehaviour.Properties.ofFullCopy(Blocks.SHULKER_BOX))));
+    public static final DeferredHolder<Block, Block> BURGUNDY_SHULKER_BOX = BLOCKS.register("burgundy_shulker_box",
+            () -> new CustomShulkerBoxBlock(CustomDyeColors.BURGUNDY.getVanillaCarrier(), blockProperties("burgundy_shulker_box", BlockBehaviour.Properties.ofFullCopy(Blocks.SHULKER_BOX))));
+    public static final DeferredHolder<Block, Block> SCARLET_SHULKER_BOX = BLOCKS.register("scarlet_shulker_box",
+            () -> new CustomShulkerBoxBlock(CustomDyeColors.SCARLET.getVanillaCarrier(), blockProperties("scarlet_shulker_box", BlockBehaviour.Properties.ofFullCopy(Blocks.SHULKER_BOX))));
+    public static final DeferredHolder<Block, Block> PLUM_SHULKER_BOX = BLOCKS.register("plum_shulker_box",
+            () -> new CustomShulkerBoxBlock(CustomDyeColors.PLUM.getVanillaCarrier(), blockProperties("plum_shulker_box", BlockBehaviour.Properties.ofFullCopy(Blocks.SHULKER_BOX))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_CARPET_BLOCK = BLOCKS.register("daffodil_carpet",
             () -> new ModCarpetBlock(blockProperties("daffodil_carpet", BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.pick(DyeColor.WHITE)))));

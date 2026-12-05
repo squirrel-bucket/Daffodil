@@ -3,6 +3,7 @@ package com.squirrelbucket.daffodil.core;
 import com.squirrelbucket.daffodil.customBlockEntities.customBannerBlockEntity;
 import com.squirrelbucket.daffodil.customBlockEntities.PlumSignBlockEntity;
 import com.squirrelbucket.daffodil.customBlockEntities.PlumHangingSignBlockEntity;
+import com.squirrelbucket.daffodil.customBlockEntities.CustomShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
@@ -36,4 +37,9 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlumHangingSignBlockEntity>> PLUM_HANGING_SIGN = BLOCK_ENTITIES.register("plum_hanging_sign",
             () -> new BlockEntityType<>(PlumHangingSignBlockEntity::new,
                     ModBlocks.PLUM_HANGING_SIGN.get(), ModBlocks.PLUM_WALL_HANGING_SIGN.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CustomShulkerBoxBlockEntity>> CUSTOM_SHULKER_BOX =
+            BLOCK_ENTITIES.register("custom_shulker_box", () -> new BlockEntityType<>(CustomShulkerBoxBlockEntity::new,
+                    ModBlocks.DAFFODIL_SHULKER_BOX.get(), ModBlocks.BURGUNDY_SHULKER_BOX.get(),
+                    ModBlocks.SCARLET_SHULKER_BOX.get(), ModBlocks.PLUM_SHULKER_BOX.get()));
 }

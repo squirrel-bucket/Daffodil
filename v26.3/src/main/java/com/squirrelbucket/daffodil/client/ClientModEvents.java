@@ -3,6 +3,7 @@ package com.squirrelbucket.daffodil.client;
 import com.squirrelbucket.daffodil.client.renderer.CustomBannerItemRenderer;
 import com.squirrelbucket.daffodil.client.renderer.CustomBannerRenderer;
 import com.squirrelbucket.daffodil.client.renderer.CustomCushionRenderer;
+import com.squirrelbucket.daffodil.client.renderer.CustomShulkerBoxRenderer;
 import com.squirrelbucket.daffodil.client.renderer.PlumBoatRenderer;
 import com.squirrelbucket.daffodil.client.screen.CustomLoomScreen;
 import com.squirrelbucket.daffodil.core.ModBlockEntities;
@@ -28,6 +29,7 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.CUSTOM_BANNER.get(), CustomBannerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.CUSTOM_SHULKER_BOX.get(), CustomShulkerBoxRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityTypes.BANNER, CustomBannerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.PLUM_SIGN.get(), StandingSignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.PLUM_HANGING_SIGN.get(), HangingSignRenderer::new);

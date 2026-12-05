@@ -25,6 +25,12 @@ public final class ModAttachments {
                     .sync(ByteBufCodecs.VAR_INT)
                     .build());
 
+    public static final Supplier<AttachmentType<Integer>> CUSTOM_SHULKER_COLOR = ATTACHMENT_TYPES.register(
+            "custom_shulker_color", () -> AttachmentType.builder(() -> -1)
+                    .serialize(Codec.INT.fieldOf("color"))
+                    .sync(ByteBufCodecs.VAR_INT)
+                    .build());
+
     private ModAttachments() {}
 
     public static void register(IEventBus eventBus) {

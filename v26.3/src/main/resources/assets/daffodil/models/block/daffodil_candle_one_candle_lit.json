@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/candle_one_candle_lit",
+  "textures": {
+    "all": "daffodil:block/daffodil_candle_lit",
+    "particle": "daffodil:block/daffodil_candle_lit"
+  }
+}

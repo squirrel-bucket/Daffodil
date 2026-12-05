@@ -10,7 +10,9 @@
     "WolfCollarMixin",
     "CatCollarMixin",
     "SheepMixin",
-    "SheepShearingMixin"
+    "SheepShearingMixin",
+    "ShulkerMixin",
+    "ShulkerDyeingMixin"
   ],
   "client": [
     "LoomScreenMixin",
@@ -20,7 +22,9 @@
     "WolfCollarRendererMixin",
     "CatCollarRendererMixin",
     "WolfCollarLayerMixin",
-    "CatCollarLayerMixin"
+    "CatCollarLayerMixin",
+    "ShulkerRenderStateMixin",
+    "ShulkerRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

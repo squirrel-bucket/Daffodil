@@ -154,6 +154,24 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> PLUM_STAINED_GLASS_PANE_ITEM = ITEMS.register("plum_stained_glass_pane",
             () -> new BlockItem(ModBlocks.PLUM_STAINED_GLASS_PANE.get(), itemProperties("plum_stained_glass_pane", new Item.Properties())));
 
+    public static final DeferredHolder<Item, Item> DAFFODIL_CANDLE_ITEM = ITEMS.register("daffodil_candle",
+            () -> new BlockItem(ModBlocks.DAFFODIL_CANDLE.get(), itemProperties("daffodil_candle", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> BURGUNDY_CANDLE_ITEM = ITEMS.register("burgundy_candle",
+            () -> new BlockItem(ModBlocks.BURGUNDY_CANDLE.get(), itemProperties("burgundy_candle", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> SCARLET_CANDLE_ITEM = ITEMS.register("scarlet_candle",
+            () -> new BlockItem(ModBlocks.SCARLET_CANDLE.get(), itemProperties("scarlet_candle", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_CANDLE_ITEM = ITEMS.register("plum_candle",
+            () -> new BlockItem(ModBlocks.PLUM_CANDLE.get(), itemProperties("plum_candle", new Item.Properties())));
+
+    public static final DeferredHolder<Item, Item> DAFFODIL_SHULKER_BOX = ITEMS.register("daffodil_shulker_box",
+            () -> new BlockItem(ModBlocks.DAFFODIL_SHULKER_BOX.get(), shulkerBoxProperties("daffodil_shulker_box", CustomDyeColors.DAFFODIL.getVanillaCarrier())));
+    public static final DeferredHolder<Item, Item> BURGUNDY_SHULKER_BOX = ITEMS.register("burgundy_shulker_box",
+            () -> new BlockItem(ModBlocks.BURGUNDY_SHULKER_BOX.get(), shulkerBoxProperties("burgundy_shulker_box", CustomDyeColors.BURGUNDY.getVanillaCarrier())));
+    public static final DeferredHolder<Item, Item> SCARLET_SHULKER_BOX = ITEMS.register("scarlet_shulker_box",
+            () -> new BlockItem(ModBlocks.SCARLET_SHULKER_BOX.get(), shulkerBoxProperties("scarlet_shulker_box", CustomDyeColors.SCARLET.getVanillaCarrier())));
+    public static final DeferredHolder<Item, Item> PLUM_SHULKER_BOX = ITEMS.register("plum_shulker_box",
+            () -> new BlockItem(ModBlocks.PLUM_SHULKER_BOX.get(), shulkerBoxProperties("plum_shulker_box", CustomDyeColors.PLUM.getVanillaCarrier())));
+
     public static final DeferredHolder<Item, Item> DAFFODIL_CARPET_ITEM = ITEMS.register("daffodil_carpet",
             () -> new BlockItem(ModBlocks.DAFFODIL_CARPET_BLOCK.get(), itemProperties("daffodil_carpet", new Item.Properties())));
     public static final DeferredHolder<Item, Item> PLUM_CARPET_ITEM = ITEMS.register("plum_carpet",
@@ -231,6 +249,11 @@ public class ModItems {
     private static Item.Properties cushionProperties(String name, DyeColor carrierColor) {
         return itemProperties(name, new Item.Properties().stacksTo(16)
                 .component(DataComponents.CUSHION_COLOR, carrierColor));
+    }
+
+    private static Item.Properties shulkerBoxProperties(String name, DyeColor carrierColor) {
+        return itemProperties(name, new Item.Properties().stacksTo(1)
+                .component(DataComponents.SHULKER_COLOR, carrierColor));
     }
 
     public static void register(IEventBus eventBus) {
