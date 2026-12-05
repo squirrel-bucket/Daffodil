@@ -3,23 +3,15 @@
   "pools": [
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {"type": "minecraft:survives_explosion"},
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "block": "daffodil:scarlet_bed",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "part": "head"
-              }
-            }
-          ],
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "daffodil:scarlet_bed",
+            "state": {"part": "head"}
+          },
           "name": "daffodil:scarlet_bed"
         }
       ],

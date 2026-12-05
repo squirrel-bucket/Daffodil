@@ -4,8 +4,14 @@
     "daffodil:daffodil_wool",
     "daffodil:burgundy_wool",
     "daffodil:scarlet_wool",
+    "daffodil:plum_wool",
+    "daffodil:daffodil_wool_slab",
+    "daffodil:burgundy_wool_slab",
+    "daffodil:scarlet_wool_slab",
+    "daffodil:plum_wool_slab",
     "daffodil:daffodil_carpet",
     "daffodil:burgundy_carpet",
-    "daffodil:scarlet_carpet"
+    "daffodil:scarlet_carpet",
+    "daffodil:plum_carpet"
   ]
 }

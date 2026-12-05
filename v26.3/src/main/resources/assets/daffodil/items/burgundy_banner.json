@@ -3,8 +3,7 @@
     "type": "minecraft:special",
     "base": "minecraft:item/template_banner",
     "model": {
-      "type": "minecraft:banner",
-      "color": "gray"
+      "type": "daffodil:custom_banner"
     },
     "transformation": {
       "left_rotation": [

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "daffodil:daffodil_wool_slab",
+    "daffodil:burgundy_wool_slab",
+    "daffodil:scarlet_wool_slab",
+    "daffodil:plum_wool_slab"
+  ]
+}

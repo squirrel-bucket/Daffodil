@@ -1,14 +1,26 @@
 package com.squirrelbucket.daffodil.core;
 
 import com.squirrelbucket.daffodil.client.CustomDyeColors;
+import com.squirrelbucket.daffodil.entity.CushionColorVariant;
+import com.squirrelbucket.daffodil.entity.CustomCushionItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BoatItem;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
@@ -25,9 +37,31 @@ public class ModItems {
             () -> new CustomDyeItem(CustomDyeColors.BURGUNDY, itemProperties("burgundy_dye", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SCARLET_DYE = ITEMS.register("scarlet_dye",
             () -> new CustomDyeItem(CustomDyeColors.SCARLET, itemProperties("scarlet_dye", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_DYE = ITEMS.register("plum_dye",
+            () -> new CustomDyeItem(CustomDyeColors.PLUM, itemProperties("plum_dye", new Item.Properties())));
+
+    public static final DeferredHolder<Item, Item> DAFFODIL_HARNESS = ITEMS.register("daffodil_harness",
+            () -> new Item(harnessProperties("daffodil_harness")));
+    public static final DeferredHolder<Item, Item> BURGUNDY_HARNESS = ITEMS.register("burgundy_harness",
+            () -> new Item(harnessProperties("burgundy_harness")));
+    public static final DeferredHolder<Item, Item> SCARLET_HARNESS = ITEMS.register("scarlet_harness",
+            () -> new Item(harnessProperties("scarlet_harness")));
+    public static final DeferredHolder<Item, Item> PLUM_HARNESS = ITEMS.register("plum_harness",
+            () -> new Item(harnessProperties("plum_harness")));
+
+    public static final DeferredHolder<Item, Item> DAFFODIL_CUSHION = ITEMS.register("daffodil_cushion",
+            () -> new CustomCushionItem(CushionColorVariant.DAFFODIL, cushionProperties("daffodil_cushion", DyeColor.YELLOW)));
+    public static final DeferredHolder<Item, Item> BURGUNDY_CUSHION = ITEMS.register("burgundy_cushion",
+            () -> new CustomCushionItem(CushionColorVariant.BURGUNDY, cushionProperties("burgundy_cushion", DyeColor.BROWN)));
+    public static final DeferredHolder<Item, Item> SCARLET_CUSHION = ITEMS.register("scarlet_cushion",
+            () -> new CustomCushionItem(CushionColorVariant.SCARLET, cushionProperties("scarlet_cushion", DyeColor.RED)));
+    public static final DeferredHolder<Item, Item> PLUM_CUSHION = ITEMS.register("plum_cushion",
+            () -> new CustomCushionItem(CushionColorVariant.PLUM, cushionProperties("plum_cushion", DyeColor.PURPLE)));
 
     public static final DeferredHolder<Item, Item> DAFFODIL_BANNER = ITEMS.register("daffodil_banner",
             () -> new CustomBannerItem(ModBlocks.DAFFODIL_BANNER.get(), ModBlocks.DAFFODIL_WALL_BANNER.get(), itemProperties("daffodil_banner", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_BANNER = ITEMS.register("plum_banner",
+            () -> new CustomBannerItem(ModBlocks.PLUM_BANNER.get(), ModBlocks.PLUM_WALL_BANNER.get(), itemProperties("plum_banner", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SCARLET_BANNER = ITEMS.register("scarlet_banner",
             () -> new CustomBannerItem(ModBlocks.SCARLET_BANNER.get(), ModBlocks.SCARLET_WALL_BANNER.get(), itemProperties("scarlet_banner", new Item.Properties())));
     public static final DeferredHolder<Item, Item> BURGUNDY_BANNER = ITEMS.register("burgundy_banner",
@@ -77,13 +111,53 @@ public class ModItems {
 
     public static final DeferredHolder<Item, Item> DAFFODIL_WOOL_ITEM = ITEMS.register("daffodil_wool",
             () -> new BlockItem(ModBlocks.DAFFODIL_WOOL_BLOCK.get(), itemProperties("daffodil_wool", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_WOOL_ITEM = ITEMS.register("plum_wool",
+            () -> new BlockItem(ModBlocks.PLUM_WOOL_BLOCK.get(), itemProperties("plum_wool", new Item.Properties())));
     public static final DeferredHolder<Item, Item> BURGUNDY_WOOL_ITEM = ITEMS.register("burgundy_wool",
             () -> new BlockItem(ModBlocks.BURGUNDY_WOOL_BLOCK.get(), itemProperties("burgundy_wool", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SCARLET_WOOL_ITEM = ITEMS.register("scarlet_wool",
             () -> new BlockItem(ModBlocks.SCARLET_WOOL_BLOCK.get(), itemProperties("scarlet_wool", new Item.Properties())));
 
+    public static final DeferredHolder<Item, Item> DAFFODIL_WOOL_SLAB_ITEM = ITEMS.register("daffodil_wool_slab",
+            () -> new BlockItem(ModBlocks.DAFFODIL_WOOL_SLAB.get(), itemProperties("daffodil_wool_slab", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> BURGUNDY_WOOL_SLAB_ITEM = ITEMS.register("burgundy_wool_slab",
+            () -> new BlockItem(ModBlocks.BURGUNDY_WOOL_SLAB.get(), itemProperties("burgundy_wool_slab", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> SCARLET_WOOL_SLAB_ITEM = ITEMS.register("scarlet_wool_slab",
+            () -> new BlockItem(ModBlocks.SCARLET_WOOL_SLAB.get(), itemProperties("scarlet_wool_slab", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_WOOL_SLAB_ITEM = ITEMS.register("plum_wool_slab",
+            () -> new BlockItem(ModBlocks.PLUM_WOOL_SLAB.get(), itemProperties("plum_wool_slab", new Item.Properties())));
+
+    public static final DeferredHolder<Item, Item> DAFFODIL_WOOL_STAIRS_ITEM = ITEMS.register("daffodil_wool_stairs",
+            () -> new BlockItem(ModBlocks.DAFFODIL_WOOL_STAIRS.get(), itemProperties("daffodil_wool_stairs", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> BURGUNDY_WOOL_STAIRS_ITEM = ITEMS.register("burgundy_wool_stairs",
+            () -> new BlockItem(ModBlocks.BURGUNDY_WOOL_STAIRS.get(), itemProperties("burgundy_wool_stairs", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> SCARLET_WOOL_STAIRS_ITEM = ITEMS.register("scarlet_wool_stairs",
+            () -> new BlockItem(ModBlocks.SCARLET_WOOL_STAIRS.get(), itemProperties("scarlet_wool_stairs", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_WOOL_STAIRS_ITEM = ITEMS.register("plum_wool_stairs",
+            () -> new BlockItem(ModBlocks.PLUM_WOOL_STAIRS.get(), itemProperties("plum_wool_stairs", new Item.Properties())));
+
+    public static final DeferredHolder<Item, Item> DAFFODIL_STAINED_GLASS_ITEM = ITEMS.register("daffodil_stained_glass",
+            () -> new BlockItem(ModBlocks.DAFFODIL_STAINED_GLASS.get(), itemProperties("daffodil_stained_glass", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> BURGUNDY_STAINED_GLASS_ITEM = ITEMS.register("burgundy_stained_glass",
+            () -> new BlockItem(ModBlocks.BURGUNDY_STAINED_GLASS.get(), itemProperties("burgundy_stained_glass", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> SCARLET_STAINED_GLASS_ITEM = ITEMS.register("scarlet_stained_glass",
+            () -> new BlockItem(ModBlocks.SCARLET_STAINED_GLASS.get(), itemProperties("scarlet_stained_glass", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_STAINED_GLASS_ITEM = ITEMS.register("plum_stained_glass",
+            () -> new BlockItem(ModBlocks.PLUM_STAINED_GLASS.get(), itemProperties("plum_stained_glass", new Item.Properties())));
+
+    public static final DeferredHolder<Item, Item> DAFFODIL_STAINED_GLASS_PANE_ITEM = ITEMS.register("daffodil_stained_glass_pane",
+            () -> new BlockItem(ModBlocks.DAFFODIL_STAINED_GLASS_PANE.get(), itemProperties("daffodil_stained_glass_pane", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> BURGUNDY_STAINED_GLASS_PANE_ITEM = ITEMS.register("burgundy_stained_glass_pane",
+            () -> new BlockItem(ModBlocks.BURGUNDY_STAINED_GLASS_PANE.get(), itemProperties("burgundy_stained_glass_pane", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> SCARLET_STAINED_GLASS_PANE_ITEM = ITEMS.register("scarlet_stained_glass_pane",
+            () -> new BlockItem(ModBlocks.SCARLET_STAINED_GLASS_PANE.get(), itemProperties("scarlet_stained_glass_pane", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_STAINED_GLASS_PANE_ITEM = ITEMS.register("plum_stained_glass_pane",
+            () -> new BlockItem(ModBlocks.PLUM_STAINED_GLASS_PANE.get(), itemProperties("plum_stained_glass_pane", new Item.Properties())));
+
     public static final DeferredHolder<Item, Item> DAFFODIL_CARPET_ITEM = ITEMS.register("daffodil_carpet",
             () -> new BlockItem(ModBlocks.DAFFODIL_CARPET_BLOCK.get(), itemProperties("daffodil_carpet", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_CARPET_ITEM = ITEMS.register("plum_carpet",
+            () -> new BlockItem(ModBlocks.PLUM_CARPET_BLOCK.get(), itemProperties("plum_carpet", new Item.Properties())));
     public static final DeferredHolder<Item, Item> BURGUNDY_CARPET_ITEM = ITEMS.register("burgundy_carpet",
             () -> new BlockItem(ModBlocks.BURGUNDY_CARPET_BLOCK.get(), itemProperties("burgundy_carpet", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SCARLET_CARPET_ITEM = ITEMS.register("scarlet_carpet",
@@ -91,6 +165,8 @@ public class ModItems {
 
     public static final DeferredHolder<Item, Item> DAFFODIL_BED_ITEM = ITEMS.register("daffodil_bed",
             () -> new ModBedItem(ModBlocks.DAFFODIL_BED.get(), itemProperties("daffodil_bed", new Item.Properties().stacksTo(1))));
+    public static final DeferredHolder<Item, Item> PLUM_BED_ITEM = ITEMS.register("plum_bed",
+            () -> new ModBedItem(ModBlocks.PLUM_BED.get(), itemProperties("plum_bed", new Item.Properties().stacksTo(1))));
     public static final DeferredHolder<Item, Item> BURGUNDY_BED_ITEM = ITEMS.register("burgundy_bed",
             () -> new ModBedItem(ModBlocks.BURGUNDY_BED.get(), itemProperties("burgundy_bed", new Item.Properties().stacksTo(1))));
     public static final DeferredHolder<Item, Item> SCARLET_BED = ITEMS.register("scarlet_bed",
@@ -99,6 +175,8 @@ public class ModItems {
 
     public static final DeferredHolder<Item, Item> DAFFODIL_TERRACOTTA_ITEM = ITEMS.register("daffodil_terracotta",
             () -> new BlockItem(ModBlocks.DAFFODIL_TERRACOTTA.get(), itemProperties("daffodil_terracotta", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_TERRACOTTA_ITEM = ITEMS.register("plum_terracotta",
+            () -> new BlockItem(ModBlocks.PLUM_TERRACOTTA.get(), itemProperties("plum_terracotta", new Item.Properties())));
     public static final DeferredHolder<Item, Item> BURGUNDY_TERRACOTTA_ITEM = ITEMS.register("burgundy_terracotta",
             () -> new BlockItem(ModBlocks.BURGUNDY_TERRACOTTA.get(), itemProperties("burgundy_terracotta", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SCARLET_TERRACOTTA_ITEM = ITEMS.register("scarlet_terracotta",
@@ -106,6 +184,8 @@ public class ModItems {
 
     public static final DeferredHolder<Item, Item> DAFFODIL_GLAZED_TERRACOTTA_ITEM = ITEMS.register("daffodil_glazed_terracotta",
             () -> new BlockItem(ModBlocks.DAFFODIL_GLAZED_TERRACOTTA.get(), itemProperties("daffodil_glazed_terracotta", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_GLAZED_TERRACOTTA_ITEM = ITEMS.register("plum_glazed_terracotta",
+            () -> new BlockItem(ModBlocks.PLUM_GLAZED_TERRACOTTA.get(), itemProperties("plum_glazed_terracotta", new Item.Properties())));
     public static final DeferredHolder<Item, Item> BURGUNDY_GLAZED_TERRACOTTA_ITEM = ITEMS.register("burgundy_glazed_terracotta",
             () -> new BlockItem(ModBlocks.BURGUNDY_GLAZED_TERRACOTTA.get(), itemProperties("burgundy_glazed_terracotta", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SCARLET_GLAZED_TERRACOTTA_ITEM = ITEMS.register("scarlet_glazed_terracotta",
@@ -113,6 +193,8 @@ public class ModItems {
 
     public static final DeferredHolder<Item, Item> DAFFODIL_CONCRETE_ITEM = ITEMS.register("daffodil_concrete",
             () -> new BlockItem(ModBlocks.DAFFODIL_CONCRETE.get(), itemProperties("daffodil_concrete", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_CONCRETE_ITEM = ITEMS.register("plum_concrete",
+            () -> new BlockItem(ModBlocks.PLUM_CONCRETE.get(), itemProperties("plum_concrete", new Item.Properties())));
     public static final DeferredHolder<Item, Item> BURGUNDY_CONCRETE_ITEM = ITEMS.register("burgundy_concrete",
             () -> new BlockItem(ModBlocks.BURGUNDY_CONCRETE.get(), itemProperties("burgundy_concrete", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SCARLET_CONCRETE_ITEM = ITEMS.register("scarlet_concrete",
@@ -120,6 +202,8 @@ public class ModItems {
 
     public static final DeferredHolder<Item, Item> DAFFODIL_CONCRETE_POWDER_ITEM = ITEMS.register("daffodil_concrete_powder",
             () -> new BlockItem(ModBlocks.DAFFODIL_CONCRETE_POWDER.get(), itemProperties("daffodil_concrete_powder", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PLUM_CONCRETE_POWDER_ITEM = ITEMS.register("plum_concrete_powder",
+            () -> new BlockItem(ModBlocks.PLUM_CONCRETE_POWDER.get(), itemProperties("plum_concrete_powder", new Item.Properties())));
     public static final DeferredHolder<Item, Item> BURGUNDY_CONCRETE_POWDER_ITEM = ITEMS.register("burgundy_concrete_powder",
             () -> new BlockItem(ModBlocks.BURGUNDY_CONCRETE_POWDER.get(), itemProperties("burgundy_concrete_powder", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SCARLET_CONCRETE_POWDER_ITEM = ITEMS.register("scarlet_concrete_powder",
@@ -127,6 +211,26 @@ public class ModItems {
 
     private static Item.Properties itemProperties(String name, Item.Properties properties) {
         return properties.setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, name)));
+    }
+
+    private static Item.Properties harnessProperties(String name) {
+        ResourceKey<EquipmentAsset> assetId = ResourceKey.create(EquipmentAssets.ROOT_ID,
+                Identifier.fromNamespaceAndPath(MODID, name));
+        Equippable equippable = Equippable.builder(EquipmentSlot.BODY)
+                .setEquipSound(SoundEvents.HARNESS_EQUIP)
+                .setAsset(assetId)
+                .setAllowedEntities(HolderSet.direct(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.HAPPY_GHAST)))
+                .setEquipOnInteract(true)
+                .setCanBeSheared(true)
+                .setShearingSound(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.HARNESS_UNEQUIP))
+                .build();
+        return itemProperties(name, new Item.Properties().stacksTo(1)
+                .component(DataComponents.EQUIPPABLE, equippable));
+    }
+
+    private static Item.Properties cushionProperties(String name, DyeColor carrierColor) {
+        return itemProperties(name, new Item.Properties().stacksTo(16)
+                .component(DataComponents.CUSHION_COLOR, carrierColor));
     }
 
     public static void register(IEventBus eventBus) {

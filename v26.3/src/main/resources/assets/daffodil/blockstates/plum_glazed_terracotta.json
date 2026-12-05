@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "daffodil:block/plum_glazed_terracotta"},
+    "facing=east": {"model": "daffodil:block/plum_glazed_terracotta", "y": 90},
+    "facing=south": {"model": "daffodil:block/plum_glazed_terracotta", "y": 180},
+    "facing=west": {"model": "daffodil:block/plum_glazed_terracotta", "y": 270}
+  }
+}

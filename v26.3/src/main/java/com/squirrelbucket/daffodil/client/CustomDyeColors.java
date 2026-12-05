@@ -9,7 +9,8 @@ public enum CustomDyeColors implements StringRepresentable {
     // through those vanilla systems without collapsing every block to yellow.
     DAFFODIL("daffodil", 0xf9f96b, DyeColor.YELLOW),
     BURGUNDY("burgundy", 0x700725, DyeColor.BROWN),
-    SCARLET("scarlet", 0xec241c, DyeColor.RED);
+    SCARLET("scarlet", 0xec241c, DyeColor.RED),
+    PLUM("plum", 0x3b0733, DyeColor.PURPLE);
 
     private final String name;
     private final int rgb;

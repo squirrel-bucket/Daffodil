@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "cushion",
+  "ingredients": [
+    "#minecraft:cushions",
+    "daffodil:scarlet_dye"
+  ],
+  "result": {
+    "id": "daffodil:scarlet_cushion"
+  }
+}

@@ -13,6 +13,7 @@ public final class ModMapDecorationTypes {
     public static final DeferredHolder<MapDecorationType, MapDecorationType> DAFFODIL_BANNER = register("daffodil_banner");
     public static final DeferredHolder<MapDecorationType, MapDecorationType> BURGUNDY_BANNER = register("burgundy_banner");
     public static final DeferredHolder<MapDecorationType, MapDecorationType> SCARLET_BANNER = register("scarlet_banner");
+    public static final DeferredHolder<MapDecorationType, MapDecorationType> PLUM_BANNER = register("plum_banner");
 
     private ModMapDecorationTypes() {}
 

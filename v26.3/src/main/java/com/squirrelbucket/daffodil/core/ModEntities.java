@@ -1,5 +1,6 @@
 package com.squirrelbucket.daffodil.core;
 
+import com.squirrelbucket.daffodil.entity.CustomCushionEntity;
 import com.squirrelbucket.daffodil.entity.PlumBoat;
 import com.squirrelbucket.daffodil.entity.PlumChestBoat;
 import net.minecraft.core.registries.Registries;
@@ -24,6 +25,11 @@ public final class ModEntities {
             () -> EntityType.Builder.of(PlumChestBoat::new, MobCategory.MISC)
                     .sized(1.375F, 0.5625F).clientTrackingRange(10).updateInterval(3)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(ModBlocks.MODID, "plum_chest_boat"))));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CustomCushionEntity>> CUSTOM_CUSHION = ENTITY_TYPES.register("custom_cushion",
+            () -> EntityType.Builder.of(CustomCushionEntity::new, MobCategory.MISC)
+                    .sized(1.0F, 0.25F).clientTrackingRange(10).updateInterval(3)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(ModBlocks.MODID, "custom_cushion"))));
 
     private ModEntities() {}
 }

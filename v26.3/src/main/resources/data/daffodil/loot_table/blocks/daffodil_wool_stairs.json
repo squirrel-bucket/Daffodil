@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [{"type": "minecraft:item", "name": "daffodil:daffodil_wool_stairs"}],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "daffodil:blocks/daffodil_wool_stairs"
+}

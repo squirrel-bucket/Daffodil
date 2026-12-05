@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {"W": "daffodil:scarlet_wool"},
+  "pattern": ["W  ", "WW ", "WWW"],
+  "result": {"id": "daffodil:scarlet_wool_stairs", "count": 4}
+}

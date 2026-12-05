@@ -6,6 +6,12 @@ import com.squirrelbucket.daffodil.core.ModCreativeTabs;
 import com.squirrelbucket.daffodil.core.ModEntities;
 import com.squirrelbucket.daffodil.core.ModItems;
 import com.squirrelbucket.daffodil.core.ModMapDecorationTypes;
+import com.squirrelbucket.daffodil.core.ModAttachments;
+import com.squirrelbucket.daffodil.gametest.CustomBannerPatternColorRegressionTest;
+import com.squirrelbucket.daffodil.gametest.CustomCollarColorRegressionTest;
+import com.squirrelbucket.daffodil.gametest.CushionFunctionalityRegressionTest;
+import com.squirrelbucket.daffodil.gametest.HarnessFunctionalityRegressionTest;
+import com.squirrelbucket.daffodil.gametest.SheepColorRegressionTest;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -16,6 +22,7 @@ public class Daffodil {
     public static final String MODID = "daffodil";
 
     public Daffodil(IEventBus modEventBus, ModContainer modContainer) {
+        ModAttachments.register(modEventBus);
         // Attach dependencies in registry order so dependent holders are bound before
         // block entities and block items resolve them during their registration event.
         ModBlocks.register(modEventBus);
@@ -25,10 +32,15 @@ public class Daffodil {
         ModMapDecorationTypes.TYPES.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(CustomBannerPatternColorRegressionTest::register);
+        modEventBus.addListener(CustomCollarColorRegressionTest::register);
+        modEventBus.addListener(CushionFunctionalityRegressionTest::register);
+        modEventBus.addListener(HarnessFunctionalityRegressionTest::register);
+        modEventBus.addListener(SheepColorRegressionTest::register);
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey().equals(ModCreativeTabs.DAFFODIL_TAB.getKey())) {
+        if (event.getTabKey().equals(ModCreativeTabs.DAFFODIL_TAB_KEY)) {
             ModItems.ITEMS.getEntries().forEach(item -> event.accept(item.get()));
         }
     }

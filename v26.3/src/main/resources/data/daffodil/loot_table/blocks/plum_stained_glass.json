@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "daffodil:plum_stained_glass",
+          "conditions": [{"condition": "minecraft:tool/can_silk_touch"}]
+        }
+      ],
+      "condition": {"type": "minecraft:survives_explosion"}
+    }
+  ],
+  "random_sequence": "daffodil:blocks/plum_stained_glass"
+}

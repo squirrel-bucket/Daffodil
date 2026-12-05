@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "daffodil:block/plum_sapling"
+    "model": "daffodil:item/plum_sapling"
   }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "daffodil:block/burgundy_wool",
+    "side": "daffodil:block/burgundy_wool",
+    "top": "daffodil:block/burgundy_wool"
+  }
+}

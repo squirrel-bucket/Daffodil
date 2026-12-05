@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "daffodil:plum_wool"
+  },
+  "pattern": [
+    "WWW"
+  ],
+  "result": {
+    "id": "daffodil:plum_wool_slab",
+    "count": 6
+  }
+}

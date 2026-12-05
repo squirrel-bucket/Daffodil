@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "carpet",
+  "key": {
+    "W": "daffodil:plum_wool"
+  },
+  "pattern": [
+    "WW"
+  ],
+  "result": {
+    "id": "daffodil:plum_carpet",
+    "count": 3
+  }
+}

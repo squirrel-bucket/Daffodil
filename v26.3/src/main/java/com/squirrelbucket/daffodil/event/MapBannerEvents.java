@@ -61,6 +61,7 @@ public final class MapBannerEvents {
             case DAFFODIL -> ModMapDecorationTypes.DAFFODIL_BANNER;
             case BURGUNDY -> ModMapDecorationTypes.BURGUNDY_BANNER;
             case SCARLET -> ModMapDecorationTypes.SCARLET_BANNER;
+            case PLUM -> ModMapDecorationTypes.PLUM_BANNER;
         };
         var pos = event.getPos();
         MapDecorations.Entry entry = new MapDecorations.Entry(type, pos.getX(), pos.getZ(), 180.0F);

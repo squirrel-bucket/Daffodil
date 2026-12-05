@@ -22,9 +22,11 @@ public class ModBlockEntities {
                             ModBlocks.DAFFODIL_BANNER.get(),
                             ModBlocks.BURGUNDY_BANNER.get(),
                             ModBlocks.SCARLET_BANNER.get(),
+                            ModBlocks.PLUM_BANNER.get(),
                             ModBlocks.DAFFODIL_WALL_BANNER.get(),
                             ModBlocks.BURGUNDY_WALL_BANNER.get(),
-                            ModBlocks.SCARLET_WALL_BANNER.get()
+                            ModBlocks.SCARLET_WALL_BANNER.get(),
+                            ModBlocks.PLUM_WALL_BANNER.get()
                     ));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlumSignBlockEntity>> PLUM_SIGN = BLOCK_ENTITIES.register("plum_sign",

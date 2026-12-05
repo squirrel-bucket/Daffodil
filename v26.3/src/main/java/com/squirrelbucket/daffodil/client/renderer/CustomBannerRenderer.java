@@ -1,7 +1,7 @@
 package com.squirrelbucket.daffodil.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.squirrelbucket.daffodil.client.CustomDyeColors;
+import com.squirrelbucket.daffodil.core.CustomBannerPatternColors;
 import com.squirrelbucket.daffodil.core.customBlocks.CustomBannerColorProvider;
 import net.minecraft.client.model.object.banner.BannerFlagModel;
 import net.minecraft.client.model.object.banner.BannerModel;
@@ -19,7 +19,6 @@ import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Unit;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.WallBannerBlock;
 import net.minecraft.world.level.block.entity.BannerBlockEntity;
@@ -57,6 +56,7 @@ public final class CustomBannerRenderer implements BlockEntityRenderer<BannerBlo
         BlockEntityRenderer.super.extractRenderState(banner, state, partialTick, cameraPosition, breakProgress);
         state.baseColor = banner.getBaseColor();
         state.patterns = banner.getPatterns();
+        state.customPatternColors = CustomBannerPatternColors.getColors(banner.components());
         BlockState blockState = banner.getBlockState();
         if (blockState.getBlock() instanceof BannerBlock) {
             state.transformation = net.minecraft.client.renderer.blockentity.BannerRenderer.TRANSFORMATIONS
@@ -92,7 +92,10 @@ public final class CustomBannerRenderer implements BlockEntityRenderer<BannerBlo
                 poseStack, collector.order(1), state);
         for (int i = 0; i < Math.min(16, state.patterns.layers().size()); i++) {
             BannerPatternLayers.Layer layer = state.patterns.layers().get(i);
-            submitPattern(flag, state.phase, Sheets.getBannerSprite(layer.pattern()), color(layer.color()),
+            int customColor = i < state.customPatternColors.length
+                    ? state.customPatternColors[i] : CustomBannerPatternColors.NO_CUSTOM_COLOR;
+            submitPattern(flag, state.phase, Sheets.getBannerSprite(layer.pattern()),
+                    CustomBannerPatternColors.renderColor(layer.color(), customColor),
                     poseStack, collector.order(i + 2), state);
         }
         poseStack.popPose();
@@ -105,10 +108,4 @@ public final class CustomBannerRenderer implements BlockEntityRenderer<BannerBlo
                 state.lightCoords, OverlayTexture.NO_OVERLAY, color, sprites.get(sprite), 0);
     }
 
-    private static int color(DyeColor color) {
-        if (color == CustomDyeColors.DAFFODIL.getVanillaCarrier()) return CustomDyeColors.DAFFODIL.getRgb();
-        if (color == CustomDyeColors.BURGUNDY.getVanillaCarrier()) return CustomDyeColors.BURGUNDY.getRgb();
-        if (color == CustomDyeColors.SCARLET.getVanillaCarrier()) return CustomDyeColors.SCARLET.getRgb();
-        return color.getTextureDiffuseColor();
-    }
 }

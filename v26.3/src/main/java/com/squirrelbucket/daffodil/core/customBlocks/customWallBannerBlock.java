@@ -13,7 +13,7 @@ public class customWallBannerBlock extends WallBannerBlock implements CustomBann
     private final CustomDyeColors bannerColor;
 
     public customWallBannerBlock(CustomDyeColors color, Properties properties) {
-        super(color.getVanillaCarrier(), properties);
+        super(net.minecraft.world.item.DyeColor.YELLOW, properties);
         this.bannerColor = color;
     }
 

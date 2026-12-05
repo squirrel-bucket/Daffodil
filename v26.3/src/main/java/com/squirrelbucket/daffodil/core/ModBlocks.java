@@ -19,6 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.DyeColor;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class ModBlocks {
@@ -71,14 +72,10 @@ public class ModBlocks {
             () -> new PlumWallHangingSignBlock(blockProperties("plum_wall_hanging_sign", BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN)), ModWoodTypes.PLUM_WOOD_TYPE));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_BLOCK = BLOCKS.register("daffodil_flower",
-            () -> new FlowerBlock(MobEffects.NAUSEA, 100, blockProperties("daffodil_flower", BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY))));
+            () -> new FlowerBlock(MobEffects.NAUSEA, 5.0F, blockProperties("daffodil_flower", BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY))));
     public static final DeferredHolder<Block, Block> HIBISCUS_BLOCK = BLOCKS.register("hibiscus_flower",
-            () -> new HibiscusFlowerBlock(MobEffects.REGENERATION, 100, blockProperties("hibiscus_flower", BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY))
-                    .noCollision()
-                    .instabreak()
-                    .sound(SoundType.GRASS)
-                    .offsetType(BlockBehaviour.OffsetType.XZ)
-                    .lightLevel((blockState) -> 7) ));
+            () -> new HibiscusFlowerBlock(MobEffects.REGENERATION, 5.0F, blockProperties("hibiscus_flower", BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY))
+                    .lightLevel(blockState -> 7)));
 
     public static final DeferredHolder<Block, Block> GOJI_BERRY_BUSH =
             BLOCKS.register("goji_berry_bush", () ->
@@ -89,66 +86,120 @@ public class ModBlocks {
             );
 
     public static final DeferredHolder<Block, Block> DAFFODIL_WOOL_BLOCK = BLOCKS.register("daffodil_wool",
-            () -> new Block(blockProperties("daffodil_wool", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new Block(blockProperties("daffodil_wool", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> PLUM_WOOL_BLOCK = BLOCKS.register("plum_wool",
+            () -> new Block(blockProperties("plum_wool", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> BURGUNDY_WOOL_BLOCK = BLOCKS.register("burgundy_wool",
-            () -> new Block(blockProperties("burgundy_wool", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new Block(blockProperties("burgundy_wool", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> SCARLET_WOOL_BLOCK = BLOCKS.register("scarlet_wool",
-            () -> new Block(blockProperties("scarlet_wool", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new Block(blockProperties("scarlet_wool", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+
+    public static final DeferredHolder<Block, Block> DAFFODIL_WOOL_SLAB = BLOCKS.register("daffodil_wool_slab",
+            () -> new SlabBlock(blockProperties("daffodil_wool_slab", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> BURGUNDY_WOOL_SLAB = BLOCKS.register("burgundy_wool_slab",
+            () -> new SlabBlock(blockProperties("burgundy_wool_slab", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> SCARLET_WOOL_SLAB = BLOCKS.register("scarlet_wool_slab",
+            () -> new SlabBlock(blockProperties("scarlet_wool_slab", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> PLUM_WOOL_SLAB = BLOCKS.register("plum_wool_slab",
+            () -> new SlabBlock(blockProperties("plum_wool_slab", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+
+    public static final DeferredHolder<Block, Block> DAFFODIL_WOOL_STAIRS = BLOCKS.register("daffodil_wool_stairs",
+            () -> new StairBlock(DAFFODIL_WOOL_BLOCK.get().defaultBlockState(), blockProperties("daffodil_wool_stairs", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> BURGUNDY_WOOL_STAIRS = BLOCKS.register("burgundy_wool_stairs",
+            () -> new StairBlock(BURGUNDY_WOOL_BLOCK.get().defaultBlockState(), blockProperties("burgundy_wool_stairs", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> SCARLET_WOOL_STAIRS = BLOCKS.register("scarlet_wool_stairs",
+            () -> new StairBlock(SCARLET_WOOL_BLOCK.get().defaultBlockState(), blockProperties("scarlet_wool_stairs", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> PLUM_WOOL_STAIRS = BLOCKS.register("plum_wool_stairs",
+            () -> new StairBlock(PLUM_WOOL_BLOCK.get().defaultBlockState(), blockProperties("plum_wool_stairs", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+
+    public static final DeferredHolder<Block, Block> DAFFODIL_STAINED_GLASS = BLOCKS.register("daffodil_stained_glass",
+            () -> new Block(blockProperties("daffodil_stained_glass", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> BURGUNDY_STAINED_GLASS = BLOCKS.register("burgundy_stained_glass",
+            () -> new Block(blockProperties("burgundy_stained_glass", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> SCARLET_STAINED_GLASS = BLOCKS.register("scarlet_stained_glass",
+            () -> new Block(blockProperties("scarlet_stained_glass", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> PLUM_STAINED_GLASS = BLOCKS.register("plum_stained_glass",
+            () -> new Block(blockProperties("plum_stained_glass", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS.pick(DyeColor.WHITE)))));
+
+    public static final DeferredHolder<Block, Block> DAFFODIL_STAINED_GLASS_PANE = BLOCKS.register("daffodil_stained_glass_pane",
+            () -> new StainedGlassPaneBlock(DyeColor.WHITE, blockProperties("daffodil_stained_glass_pane", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> BURGUNDY_STAINED_GLASS_PANE = BLOCKS.register("burgundy_stained_glass_pane",
+            () -> new StainedGlassPaneBlock(DyeColor.WHITE, blockProperties("burgundy_stained_glass_pane", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> SCARLET_STAINED_GLASS_PANE = BLOCKS.register("scarlet_stained_glass_pane",
+            () -> new StainedGlassPaneBlock(DyeColor.WHITE, blockProperties("scarlet_stained_glass_pane", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> PLUM_STAINED_GLASS_PANE = BLOCKS.register("plum_stained_glass_pane",
+            () -> new StainedGlassPaneBlock(DyeColor.WHITE, blockProperties("plum_stained_glass_pane", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.pick(DyeColor.WHITE)))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_CARPET_BLOCK = BLOCKS.register("daffodil_carpet",
-            () -> new ModCarpetBlock(blockProperties("daffodil_carpet", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new ModCarpetBlock(blockProperties("daffodil_carpet", BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> PLUM_CARPET_BLOCK = BLOCKS.register("plum_carpet",
+            () -> new ModCarpetBlock(blockProperties("plum_carpet", BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> BURGUNDY_CARPET_BLOCK = BLOCKS.register("burgundy_carpet",
-            () -> new ModCarpetBlock(blockProperties("burgundy_carpet", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new ModCarpetBlock(blockProperties("burgundy_carpet", BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> SCARLET_CARPET_BLOCK = BLOCKS.register("scarlet_carpet",
-            () -> new ModCarpetBlock(blockProperties("scarlet_carpet", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new ModCarpetBlock(blockProperties("scarlet_carpet", BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.pick(DyeColor.WHITE)))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_BANNER = BLOCKS.register("daffodil_banner",
             () -> new customBannerBlock(CustomDyeColors.DAFFODIL, blockProperties("daffodil_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
+    public static final DeferredHolder<Block, Block> PLUM_BANNER = BLOCKS.register("plum_banner",
+            () -> new customBannerBlock(CustomDyeColors.PLUM, blockProperties("plum_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
     public static final DeferredHolder<Block, Block> BURGUNDY_BANNER = BLOCKS.register("burgundy_banner",
             () -> new customBannerBlock(CustomDyeColors.BURGUNDY, blockProperties("burgundy_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
     public static final DeferredHolder<Block, Block> SCARLET_BANNER = BLOCKS.register("scarlet_banner",
             () -> new customBannerBlock(CustomDyeColors.SCARLET, blockProperties("scarlet_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
     public static final DeferredHolder<Block, Block> DAFFODIL_WALL_BANNER = BLOCKS.register("daffodil_wall_banner",
             () -> new customWallBannerBlock(CustomDyeColors.DAFFODIL, blockProperties("daffodil_wall_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
+    public static final DeferredHolder<Block, Block> PLUM_WALL_BANNER = BLOCKS.register("plum_wall_banner",
+            () -> new customWallBannerBlock(CustomDyeColors.PLUM, blockProperties("plum_wall_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
     public static final DeferredHolder<Block, Block> SCARLET_WALL_BANNER = BLOCKS.register("scarlet_wall_banner",
             () -> new customWallBannerBlock(CustomDyeColors.SCARLET, blockProperties("scarlet_wall_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
     public static final DeferredHolder<Block, Block> BURGUNDY_WALL_BANNER = BLOCKS.register("burgundy_wall_banner",
             () -> new customWallBannerBlock(CustomDyeColors.BURGUNDY, blockProperties("burgundy_wall_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_BED = BLOCKS.register("daffodil_bed",
-            () -> new customBedBlock(CustomDyeColors.DAFFODIL, blockProperties("daffodil_bed", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new customBedBlock(CustomDyeColors.DAFFODIL, blockProperties("daffodil_bed", BlockBehaviour.Properties.ofFullCopy(Blocks.BED.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> PLUM_BED = BLOCKS.register("plum_bed",
+            () -> new customBedBlock(CustomDyeColors.PLUM, blockProperties("plum_bed", BlockBehaviour.Properties.ofFullCopy(Blocks.BED.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> BURGUNDY_BED = BLOCKS.register("burgundy_bed",
-            () -> new customBedBlock(CustomDyeColors.BURGUNDY, blockProperties("burgundy_bed", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new customBedBlock(CustomDyeColors.BURGUNDY, blockProperties("burgundy_bed", BlockBehaviour.Properties.ofFullCopy(Blocks.BED.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> SCARLET_BED = BLOCKS.register("scarlet_bed",
-            () -> new customBedBlock(CustomDyeColors.SCARLET, blockProperties("scarlet_bed", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new customBedBlock(CustomDyeColors.SCARLET, blockProperties("scarlet_bed", BlockBehaviour.Properties.ofFullCopy(Blocks.BED.pick(DyeColor.WHITE)))));
     
     public static final DeferredHolder<Block, Block> DAFFODIL_TERRACOTTA = BLOCKS.register("daffodil_terracotta",
-            () -> new Block(blockProperties("daffodil_terracotta", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new Block(blockProperties("daffodil_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)))));
+    public static final DeferredHolder<Block, Block> PLUM_TERRACOTTA = BLOCKS.register("plum_terracotta",
+            () -> new Block(blockProperties("plum_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)))));
     public static final DeferredHolder<Block, Block> BURGUNDY_TERRACOTTA = BLOCKS.register("burgundy_terracotta",
-            () -> new Block(blockProperties("burgundy_terracotta", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new Block(blockProperties("burgundy_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)))));
     public static final DeferredHolder<Block, Block> SCARLET_TERRACOTTA = BLOCKS.register("scarlet_terracotta",
-            () -> new Block(blockProperties("scarlet_terracotta", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new Block(blockProperties("scarlet_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_GLAZED_TERRACOTTA = BLOCKS.register("daffodil_glazed_terracotta",
-            () -> new GlazedTerracottaBlock(blockProperties("daffodil_glazed_terracotta", BlockBehaviour.Properties.of()).strength(1.0F).requiresCorrectToolForDrops()));
+            () -> new GlazedTerracottaBlock(blockProperties("daffodil_glazed_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.GLAZED_TERRACOTTA.pick(DyeColor.RED)).requiresCorrectToolForDrops())));
+    public static final DeferredHolder<Block, Block> PLUM_GLAZED_TERRACOTTA = BLOCKS.register("plum_glazed_terracotta",
+            () -> new GlazedTerracottaBlock(blockProperties("plum_glazed_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.GLAZED_TERRACOTTA.pick(DyeColor.RED)).requiresCorrectToolForDrops())));
     public static final DeferredHolder<Block, Block> BURGUNDY_GLAZED_TERRACOTTA = BLOCKS.register("burgundy_glazed_terracotta",
-            () -> new GlazedTerracottaBlock(blockProperties("burgundy_glazed_terracotta", BlockBehaviour.Properties.of()).strength(1.0F).requiresCorrectToolForDrops()));
+            () -> new GlazedTerracottaBlock(blockProperties("burgundy_glazed_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.GLAZED_TERRACOTTA.pick(DyeColor.RED)).requiresCorrectToolForDrops())));
     public static final DeferredHolder<Block, Block> SCARLET_GLAZED_TERRACOTTA = BLOCKS.register("scarlet_glazed_terracotta",
-            () -> new GlazedTerracottaBlock(blockProperties("scarlet_glazed_terracotta", BlockBehaviour.Properties.of()).strength(1.0F).requiresCorrectToolForDrops()));
+            () -> new GlazedTerracottaBlock(blockProperties("scarlet_glazed_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.GLAZED_TERRACOTTA.pick(DyeColor.RED)).requiresCorrectToolForDrops())));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_CONCRETE = BLOCKS.register("daffodil_concrete",
-            () -> new Block(blockProperties("daffodil_concrete", BlockBehaviour.Properties.of()).strength(1.0F).requiresCorrectToolForDrops()));
+            () -> new Block(blockProperties("daffodil_concrete", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE.pick(DyeColor.WHITE)).requiresCorrectToolForDrops())));
+    public static final DeferredHolder<Block, Block> PLUM_CONCRETE = BLOCKS.register("plum_concrete",
+            () -> new Block(blockProperties("plum_concrete", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE.pick(DyeColor.WHITE)).requiresCorrectToolForDrops())));
     public static final DeferredHolder<Block, Block> BURGUNDY_CONCRETE = BLOCKS.register("burgundy_concrete",
-            () -> new Block(blockProperties("burgundy_concrete", BlockBehaviour.Properties.of()).strength(1.0F).requiresCorrectToolForDrops()));
+            () -> new Block(blockProperties("burgundy_concrete", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE.pick(DyeColor.WHITE)).requiresCorrectToolForDrops())));
     public static final DeferredHolder<Block, Block> SCARLET_CONCRETE = BLOCKS.register("scarlet_concrete",
-            () -> new Block(blockProperties("scarlet_concrete", BlockBehaviour.Properties.of()).strength(1.0F).requiresCorrectToolForDrops()));
+            () -> new Block(blockProperties("scarlet_concrete", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE.pick(DyeColor.WHITE)).requiresCorrectToolForDrops())));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_CONCRETE_POWDER = BLOCKS.register("daffodil_concrete_powder",
-            () -> new ConcretePowderBlock(DAFFODIL_CONCRETE.get(), blockProperties("daffodil_concrete_powder", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new ConcretePowderBlock(DAFFODIL_CONCRETE.get(), blockProperties("daffodil_concrete_powder", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> PLUM_CONCRETE_POWDER = BLOCKS.register("plum_concrete_powder",
+            () -> new ConcretePowderBlock(PLUM_CONCRETE.get(), blockProperties("plum_concrete_powder", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> BURGUNDY_CONCRETE_POWDER = BLOCKS.register("burgundy_concrete_powder",
-            () -> new ConcretePowderBlock(BURGUNDY_CONCRETE.get(), blockProperties("burgundy_concrete_powder", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new ConcretePowderBlock(BURGUNDY_CONCRETE.get(), blockProperties("burgundy_concrete_powder", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> SCARLET_CONCRETE_POWDER = BLOCKS.register("scarlet_concrete_powder",
-            () -> new ConcretePowderBlock(SCARLET_CONCRETE.get(), blockProperties("scarlet_concrete_powder", BlockBehaviour.Properties.of()).strength(1.0F)));
+            () -> new ConcretePowderBlock(SCARLET_CONCRETE.get(), blockProperties("scarlet_concrete_powder", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE)))));
 
     private static BlockBehaviour.Properties blockProperties(String name, BlockBehaviour.Properties properties) {
         return properties.setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, name)));

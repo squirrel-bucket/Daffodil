@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "banner",
+  "key": {
+    "W": "daffodil:plum_wool",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "WWW",
+    "WWW",
+    " S "
+  ],
+  "result": {
+    "id": "daffodil:plum_banner"
+  },
+  "show_notification": true
+}

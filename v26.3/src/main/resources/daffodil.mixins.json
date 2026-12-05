@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.squirrelbucket.daffodil.mixin",
+  "mixins": [
+    "LoomMenuMixin",
+    "BannerPatternLayersMixin",
+    "DyeItemMixin",
+    "CustomCollarColorMixin",
+    "WolfCollarMixin",
+    "CatCollarMixin",
+    "SheepMixin",
+    "SheepShearingMixin"
+  ],
+  "client": [
+    "LoomScreenMixin",
+    "SheepRenderStateMixin",
+    "SheepRendererMixin",
+    "CustomCollarRenderStateMixin",
+    "WolfCollarRendererMixin",
+    "CatCollarRendererMixin",
+    "WolfCollarLayerMixin",
+    "CatCollarLayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

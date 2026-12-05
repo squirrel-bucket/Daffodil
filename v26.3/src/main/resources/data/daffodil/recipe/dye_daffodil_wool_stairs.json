@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": ["#minecraft:wool_stairs", "daffodil:daffodil_dye"],
+  "result": {"id": "daffodil:daffodil_wool_stairs"}
+}
