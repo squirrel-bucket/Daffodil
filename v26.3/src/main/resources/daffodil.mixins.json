@@ -12,7 +12,10 @@
     "SheepMixin",
     "SheepShearingMixin",
     "ShulkerMixin",
-    "ShulkerDyeingMixin"
+    "ShulkerDyeingMixin",
+    "FireworkStarRecipeMixin",
+    "FireworkStarFadeRecipeMixin",
+    "FireworkExplosionMixin"
   ],
   "client": [
     "LoomScreenMixin",

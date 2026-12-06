@@ -13,6 +13,8 @@ import com.squirrelbucket.daffodil.gametest.CushionFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.CandleFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.ShulkerFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.HarnessFunctionalityRegressionTest;
+import com.squirrelbucket.daffodil.gametest.LlamaCarpetFunctionalityRegressionTest;
+import com.squirrelbucket.daffodil.gametest.FireworkColorRegressionTest;
 import com.squirrelbucket.daffodil.gametest.SheepColorRegressionTest;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -40,6 +42,8 @@ public class Daffodil {
         modEventBus.addListener(CandleFunctionalityRegressionTest::register);
         modEventBus.addListener(ShulkerFunctionalityRegressionTest::register);
         modEventBus.addListener(HarnessFunctionalityRegressionTest::register);
+        modEventBus.addListener(LlamaCarpetFunctionalityRegressionTest::register);
+        modEventBus.addListener(FireworkColorRegressionTest::register);
         modEventBus.addListener(SheepColorRegressionTest::register);
     }
 

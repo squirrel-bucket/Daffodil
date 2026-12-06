@@ -173,13 +173,13 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.PLUM_SHULKER_BOX.get(), shulkerBoxProperties("plum_shulker_box", CustomDyeColors.PLUM.getVanillaCarrier())));
 
     public static final DeferredHolder<Item, Item> DAFFODIL_CARPET_ITEM = ITEMS.register("daffodil_carpet",
-            () -> new BlockItem(ModBlocks.DAFFODIL_CARPET_BLOCK.get(), itemProperties("daffodil_carpet", new Item.Properties())));
+            () -> new BlockItem(ModBlocks.DAFFODIL_CARPET_BLOCK.get(), llamaCarpetProperties("daffodil_carpet")));
     public static final DeferredHolder<Item, Item> PLUM_CARPET_ITEM = ITEMS.register("plum_carpet",
-            () -> new BlockItem(ModBlocks.PLUM_CARPET_BLOCK.get(), itemProperties("plum_carpet", new Item.Properties())));
+            () -> new BlockItem(ModBlocks.PLUM_CARPET_BLOCK.get(), llamaCarpetProperties("plum_carpet")));
     public static final DeferredHolder<Item, Item> BURGUNDY_CARPET_ITEM = ITEMS.register("burgundy_carpet",
-            () -> new BlockItem(ModBlocks.BURGUNDY_CARPET_BLOCK.get(), itemProperties("burgundy_carpet", new Item.Properties())));
+            () -> new BlockItem(ModBlocks.BURGUNDY_CARPET_BLOCK.get(), llamaCarpetProperties("burgundy_carpet")));
     public static final DeferredHolder<Item, Item> SCARLET_CARPET_ITEM = ITEMS.register("scarlet_carpet",
-            () -> new BlockItem(ModBlocks.SCARLET_CARPET_BLOCK.get(), itemProperties("scarlet_carpet", new Item.Properties())));
+            () -> new BlockItem(ModBlocks.SCARLET_CARPET_BLOCK.get(), llamaCarpetProperties("scarlet_carpet")));
 
     public static final DeferredHolder<Item, Item> DAFFODIL_BED_ITEM = ITEMS.register("daffodil_bed",
             () -> new ModBedItem(ModBlocks.DAFFODIL_BED.get(), itemProperties("daffodil_bed", new Item.Properties().stacksTo(1))));
@@ -243,6 +243,20 @@ public class ModItems {
                 .setShearingSound(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.HARNESS_UNEQUIP))
                 .build();
         return itemProperties(name, new Item.Properties().stacksTo(1)
+                .component(DataComponents.EQUIPPABLE, equippable));
+    }
+
+    private static Item.Properties llamaCarpetProperties(String name) {
+        ResourceKey<EquipmentAsset> assetId = ResourceKey.create(EquipmentAssets.ROOT_ID,
+                Identifier.fromNamespaceAndPath(MODID, name));
+        Equippable equippable = Equippable.builder(EquipmentSlot.BODY)
+                .setEquipSound(SoundEvents.LLAMA_SWAG)
+                .setAsset(assetId)
+                .setAllowedEntities(EntityTypes.LLAMA, EntityTypes.TRADER_LLAMA)
+                .setCanBeSheared(true)
+                .setShearingSound(SoundEvents.LLAMA_CARPET_UNEQUIP)
+                .build();
+        return itemProperties(name, new Item.Properties()
                 .component(DataComponents.EQUIPPABLE, equippable));
     }
 
