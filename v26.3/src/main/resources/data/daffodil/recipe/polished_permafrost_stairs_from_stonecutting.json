@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "category": "building",
+  "group": "permafrost",
+  "ingredient": "daffodil:polished_permafrost",
+  "result": {"id": "daffodil:polished_permafrost_stairs"}
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": {"model": "daffodil:block/permafrost_slab"},
+    "type=double": {"model": "daffodil:block/permafrost_block"},
+    "type=top": {"model": "daffodil:block/permafrost_slab_top"}
+  }
+}

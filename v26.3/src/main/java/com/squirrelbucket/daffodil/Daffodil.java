@@ -7,6 +7,7 @@ import com.squirrelbucket.daffodil.core.ModEntities;
 import com.squirrelbucket.daffodil.core.ModItems;
 import com.squirrelbucket.daffodil.core.ModMapDecorationTypes;
 import com.squirrelbucket.daffodil.core.ModAttachments;
+import com.squirrelbucket.daffodil.core.ModSounds;
 import com.squirrelbucket.daffodil.gametest.CustomBannerPatternColorRegressionTest;
 import com.squirrelbucket.daffodil.gametest.CustomCollarColorRegressionTest;
 import com.squirrelbucket.daffodil.gametest.CushionFunctionalityRegressionTest;
@@ -16,6 +17,8 @@ import com.squirrelbucket.daffodil.gametest.HarnessFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.LlamaCarpetFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.FireworkColorRegressionTest;
 import com.squirrelbucket.daffodil.gametest.SheepColorRegressionTest;
+import com.squirrelbucket.daffodil.core.customBlocks.PermafrostFunctionalityRegressionTest;
+import com.squirrelbucket.daffodil.gametest.MusicDiscFunctionalityRegressionTest;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -27,6 +30,7 @@ public class Daffodil {
 
     public Daffodil(IEventBus modEventBus, ModContainer modContainer) {
         ModAttachments.register(modEventBus);
+        ModSounds.register(modEventBus);
         // Attach dependencies in registry order so dependent holders are bound before
         // block entities and block items resolve them during their registration event.
         ModBlocks.register(modEventBus);
@@ -45,6 +49,8 @@ public class Daffodil {
         modEventBus.addListener(LlamaCarpetFunctionalityRegressionTest::register);
         modEventBus.addListener(FireworkColorRegressionTest::register);
         modEventBus.addListener(SheepColorRegressionTest::register);
+        modEventBus.addListener(PermafrostFunctionalityRegressionTest::register);
+        modEventBus.addListener(MusicDiscFunctionalityRegressionTest::register);
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {

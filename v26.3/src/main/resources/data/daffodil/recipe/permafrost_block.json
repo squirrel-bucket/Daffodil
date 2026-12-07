@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "permafrost_block",
+  "key": {
+    "S": "daffodil:permafrost_shard"
+  },
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "result": {
+    "id": "daffodil:permafrost_block"
+  },
+  "show_notification": true
+}

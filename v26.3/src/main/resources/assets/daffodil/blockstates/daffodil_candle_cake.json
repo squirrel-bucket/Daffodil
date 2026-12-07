@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": {"model": "daffodil:block/daffodil_candle_cake"},
+    "lit=true": {"model": "daffodil:block/daffodil_candle_cake_lit"}
+  }
+}

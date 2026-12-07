@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "daffodil:block/medium_permafrost_bud"
+  }
+}

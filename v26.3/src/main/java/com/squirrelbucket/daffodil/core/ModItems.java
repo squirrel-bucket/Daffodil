@@ -18,9 +18,12 @@ import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DiscFragmentItem;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.item.JukeboxSong;
+import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
@@ -30,6 +33,14 @@ public class ModItems {
     public static final String MODID = "daffodil";
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MODID);
+    public static final ResourceKey<JukeboxSong> BOREALIS_SONG = ResourceKey.create(Registries.JUKEBOX_SONG,
+            Identifier.fromNamespaceAndPath(MODID, "borealis"));
+
+    public static final DeferredHolder<Item, Item> MUSIC_DISC_BOREALIS = ITEMS.register("music_disc_borealis",
+            () -> new Item(itemProperties("music_disc_borealis", new Item.Properties().stacksTo(1)
+                    .rarity(Rarity.UNCOMMON).jukeboxPlayable(BOREALIS_SONG))));
+    public static final DeferredHolder<Item, Item> DISC_FRAGMENT_BOREALIS = ITEMS.register("disc_fragment_borealis",
+            () -> new DiscFragmentItem(itemProperties("disc_fragment_borealis", new Item.Properties().rarity(Rarity.UNCOMMON))));
 
     public static final DeferredHolder<Item, Item> DAFFODIL_DYE = ITEMS.register("daffodil_dye",
             () -> new CustomDyeItem(CustomDyeColors.DAFFODIL, itemProperties("daffodil_dye", new Item.Properties())));
@@ -226,6 +237,35 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.BURGUNDY_CONCRETE_POWDER.get(), itemProperties("burgundy_concrete_powder", new Item.Properties())));
     public static final DeferredHolder<Item, Item> SCARLET_CONCRETE_POWDER_ITEM = ITEMS.register("scarlet_concrete_powder",
             () -> new BlockItem(ModBlocks.SCARLET_CONCRETE_POWDER.get(), itemProperties("scarlet_concrete_powder", new Item.Properties())));
+
+    public static final DeferredHolder<Item, Item> PERMAFROST_BLOCK_ITEM = ITEMS.register("permafrost_block",
+            () -> new BlockItem(ModBlocks.PERMAFROST_BLOCK.get(), itemProperties("permafrost_block", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> POLISHED_PERMAFROST_BLOCK = ITEMS.register("polished_permafrost",
+            () -> new BlockItem(ModBlocks.POLISHED_PERMAFROST_BLOCK.get(), itemProperties("polished_permafrost", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PERMAFROST_STAIRS = ITEMS.register("permafrost_stairs",
+            () -> new BlockItem(ModBlocks.PERMAFROST_STAIRS.get(), itemProperties("permafrost_stairs", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PERMAFROST_SLAB = ITEMS.register("permafrost_slab",
+            () -> new BlockItem(ModBlocks.PERMAFROST_SLAB.get(), itemProperties("permafrost_slab", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PERMAFROST_WALL = ITEMS.register("permafrost_wall",
+            () -> new BlockItem(ModBlocks.PERMAFROST_WALL.get(), itemProperties("permafrost_wall", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> POLISHED_PERMAFROST_STAIRS = ITEMS.register("polished_permafrost_stairs",
+            () -> new BlockItem(ModBlocks.POLISHED_PERMAFROST_STAIRS.get(), itemProperties("polished_permafrost_stairs", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> POLISHED_PERMAFROST_SLAB = ITEMS.register("polished_permafrost_slab",
+            () -> new BlockItem(ModBlocks.POLISHED_PERMAFROST_SLAB.get(), itemProperties("polished_permafrost_slab", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> POLISHED_PERMAFROST_WALL = ITEMS.register("polished_permafrost_wall",
+            () -> new BlockItem(ModBlocks.POLISHED_PERMAFROST_WALL.get(), itemProperties("polished_permafrost_wall", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> BUDDING_PERMAFROST_ITEM = ITEMS.register("budding_permafrost",
+            () -> new BlockItem(ModBlocks.BUDDING_PERMAFROST_BLOCK.get(), itemProperties("budding_permafrost", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> SMALL_PERMAFROST_BUD_ITEM = ITEMS.register("small_permafrost_bud",
+            () -> new BlockItem(ModBlocks.SMALL_PERMAFROST_BUD.get(), itemProperties("small_permafrost_bud", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> MEDIUM_PERMAFROST_BUD_ITEM = ITEMS.register("medium_permafrost_bud",
+            () -> new BlockItem(ModBlocks.MEDIUM_PERMAFROST_BUD.get(), itemProperties("medium_permafrost_bud", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> LARGE_PERMAFROST_BUD_ITEM = ITEMS.register("large_permafrost_bud",
+            () -> new BlockItem(ModBlocks.LARGE_PERMAFROST_BUD.get(), itemProperties("large_permafrost_bud", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PERMAFROST_CLUSTER_ITEM = ITEMS.register("permafrost_cluster",
+            () -> new BlockItem(ModBlocks.PERMAFROST_CLUSTER.get(), itemProperties("permafrost_cluster", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> PERMAFROST_SHARD = ITEMS.register("permafrost_shard",
+            () -> new Item(itemProperties("permafrost_shard", new Item.Properties())));
 
     private static Item.Properties itemProperties(String name, Item.Properties properties) {
         return properties.setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, name)));

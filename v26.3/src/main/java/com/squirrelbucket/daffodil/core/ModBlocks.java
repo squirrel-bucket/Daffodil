@@ -7,6 +7,7 @@ import com.squirrelbucket.daffodil.core.customBlocks.customBedBlock;
 import com.squirrelbucket.daffodil.core.customBlocks.CustomShulkerBoxBlock;
 import com.squirrelbucket.daffodil.core.customBlocks.customBerryBushBlock;
 import com.squirrelbucket.daffodil.core.customBlocks.HibiscusFlowerBlock;
+import com.squirrelbucket.daffodil.core.customBlocks.PermafrostBuddingBlock;
 import com.squirrelbucket.daffodil.core.plum.PlumSaplingBlock;
 import com.squirrelbucket.daffodil.core.plum.PlumCeilingHangingSignBlock;
 import com.squirrelbucket.daffodil.core.plum.PlumStandingSignBlock;
@@ -140,6 +141,15 @@ public class ModBlocks {
     public static final DeferredHolder<Block, Block> PLUM_CANDLE = BLOCKS.register("plum_candle",
             () -> new CandleBlock(blockProperties("plum_candle", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE))));
 
+    public static final DeferredHolder<Block, Block> DAFFODIL_CANDLE_CAKE = BLOCKS.register("daffodil_candle_cake",
+            () -> new CandleCakeBlock((CandleBlock) DAFFODIL_CANDLE.get(), blockProperties("daffodil_candle_cake", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE_CAKE))));
+    public static final DeferredHolder<Block, Block> BURGUNDY_CANDLE_CAKE = BLOCKS.register("burgundy_candle_cake",
+            () -> new CandleCakeBlock((CandleBlock) BURGUNDY_CANDLE.get(), blockProperties("burgundy_candle_cake", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE_CAKE))));
+    public static final DeferredHolder<Block, Block> SCARLET_CANDLE_CAKE = BLOCKS.register("scarlet_candle_cake",
+            () -> new CandleCakeBlock((CandleBlock) SCARLET_CANDLE.get(), blockProperties("scarlet_candle_cake", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE_CAKE))));
+    public static final DeferredHolder<Block, Block> PLUM_CANDLE_CAKE = BLOCKS.register("plum_candle_cake",
+            () -> new CandleCakeBlock((CandleBlock) PLUM_CANDLE.get(), blockProperties("plum_candle_cake", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE_CAKE))));
+
     public static final DeferredHolder<Block, Block> DAFFODIL_SHULKER_BOX = BLOCKS.register("daffodil_shulker_box",
             () -> new CustomShulkerBoxBlock(CustomDyeColors.DAFFODIL.getVanillaCarrier(), blockProperties("daffodil_shulker_box", BlockBehaviour.Properties.ofFullCopy(Blocks.SHULKER_BOX))));
     public static final DeferredHolder<Block, Block> BURGUNDY_SHULKER_BOX = BLOCKS.register("burgundy_shulker_box",
@@ -219,6 +229,34 @@ public class ModBlocks {
             () -> new ConcretePowderBlock(BURGUNDY_CONCRETE.get(), blockProperties("burgundy_concrete_powder", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> SCARLET_CONCRETE_POWDER = BLOCKS.register("scarlet_concrete_powder",
             () -> new ConcretePowderBlock(SCARLET_CONCRETE.get(), blockProperties("scarlet_concrete_powder", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE)))));
+
+    public static final DeferredHolder<Block, Block> PERMAFROST_BLOCK = BLOCKS.register("permafrost_block",
+            () -> new AmethystBlock(blockProperties("permafrost_block", BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK))));
+    public static final DeferredHolder<Block, Block> POLISHED_PERMAFROST_BLOCK = BLOCKS.register("polished_permafrost",
+            () -> new Block(blockProperties("polished_permafrost", BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_ANDESITE))));
+    public static final DeferredHolder<Block, Block> PERMAFROST_STAIRS = BLOCKS.register("permafrost_stairs",
+            () -> new StairBlock(PERMAFROST_BLOCK.get().defaultBlockState(), blockProperties("permafrost_stairs", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_STAIRS))));
+    public static final DeferredHolder<Block, Block> PERMAFROST_SLAB = BLOCKS.register("permafrost_slab",
+            () -> new SlabBlock(blockProperties("permafrost_slab", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_SLAB))));
+    public static final DeferredHolder<Block, Block> PERMAFROST_WALL = BLOCKS.register("permafrost_wall",
+            () -> new WallBlock(blockProperties("permafrost_wall", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_WALL))));
+    public static final DeferredHolder<Block, Block> POLISHED_PERMAFROST_STAIRS = BLOCKS.register("polished_permafrost_stairs",
+            () -> new StairBlock(POLISHED_PERMAFROST_BLOCK.get().defaultBlockState(), blockProperties("polished_permafrost_stairs", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_STAIRS))));
+    public static final DeferredHolder<Block, Block> POLISHED_PERMAFROST_SLAB = BLOCKS.register("polished_permafrost_slab",
+            () -> new SlabBlock(blockProperties("polished_permafrost_slab", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_SLAB))));
+    public static final DeferredHolder<Block, Block> POLISHED_PERMAFROST_WALL = BLOCKS.register("polished_permafrost_wall",
+            () -> new WallBlock(blockProperties("polished_permafrost_wall", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICK_WALL))));
+    public static final DeferredHolder<Block, Block> BUDDING_PERMAFROST_BLOCK = BLOCKS.register("budding_permafrost",
+            () -> new PermafrostBuddingBlock(blockProperties("budding_permafrost", BlockBehaviour.Properties.ofFullCopy(Blocks.BUDDING_AMETHYST))));
+    public static final DeferredHolder<Block, Block> SMALL_PERMAFROST_BUD = BLOCKS.register("small_permafrost_bud",
+            () -> new AmethystClusterBlock(3, 8, blockProperties("small_permafrost_bud", BlockBehaviour.Properties.ofFullCopy(Blocks.SMALL_AMETHYST_BUD))));
+    public static final DeferredHolder<Block, Block> MEDIUM_PERMAFROST_BUD = BLOCKS.register("medium_permafrost_bud",
+            () -> new AmethystClusterBlock(4, 10, blockProperties("medium_permafrost_bud", BlockBehaviour.Properties.ofFullCopy(Blocks.MEDIUM_AMETHYST_BUD))));
+    public static final DeferredHolder<Block, Block> LARGE_PERMAFROST_BUD = BLOCKS.register("large_permafrost_bud",
+            () -> new AmethystClusterBlock(5, 10, blockProperties("large_permafrost_bud", BlockBehaviour.Properties.ofFullCopy(Blocks.LARGE_AMETHYST_BUD))));
+    public static final DeferredHolder<Block, Block> PERMAFROST_CLUSTER = BLOCKS.register("permafrost_cluster",
+            () -> new AmethystClusterBlock(7, 10, blockProperties("permafrost_cluster", BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER))));
+
 
     private static BlockBehaviour.Properties blockProperties(String name, BlockBehaviour.Properties properties) {
         return properties.setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, name)));

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "category": "building",
+  "group": "permafrost",
+  "ingredient": "daffodil:permafrost_block",
+  "result": {"id": "daffodil:permafrost_wall"}
+}

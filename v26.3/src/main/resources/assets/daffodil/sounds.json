@@ -1,0 +1,10 @@
+{
+  "music_disc.borealis": {
+    "sounds": [
+      {
+        "name": "daffodil:records/borealis",
+        "stream": true
+      }
+    ]
+  }
+}

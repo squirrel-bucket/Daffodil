@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "daffodil:permafrost_slab",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "conditions": [{"condition": "minecraft:block_state_property", "block": "daffodil:permafrost_slab", "properties": {"type": "double"}}],
+              "count": 2.0
+            }
+          ]
+        }
+      ],
+      "condition": {"type": "minecraft:survives_explosion"}
+    }
+  ],
+  "random_sequence": "daffodil:blocks/permafrost_slab"
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "daffodil:block/polished_permafrost",
+    "side": "daffodil:block/polished_permafrost",
+    "top": "daffodil:block/polished_permafrost"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "comparator_output": 1,
+  "description": {
+    "translate": "jukebox_song.daffodil.borealis"
+  },
+  "length_in_seconds": 193.434,
+  "sound_event": {
+    "sound_id": "daffodil:music_disc.borealis"
+  }
+}

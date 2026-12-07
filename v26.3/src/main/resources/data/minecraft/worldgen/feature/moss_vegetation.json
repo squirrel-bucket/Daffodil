@@ -5,23 +5,23 @@
     "entries": [
       {
         "data": { "id": "minecraft:flowering_azalea" },
-        "weight": 4
+        "weight": 33
       },
       {
         "data": { "id": "minecraft:azalea" },
-        "weight": 7
+        "weight": 60
       },
       {
         "data": { "id": "minecraft:moss_carpet" },
-        "weight": 25
+        "weight": 211
       },
       {
         "data": { "id": "minecraft:short_grass" },
-        "weight": 50
+        "weight": 418
       },
       {
         "data": { "id": "minecraft:tall_grass" },
-        "weight": 10
+        "weight": 84
       },
       {
         "data": { "id": "daffodil:hibiscus_flower" },

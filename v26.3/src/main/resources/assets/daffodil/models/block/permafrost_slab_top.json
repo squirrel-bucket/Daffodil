@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "daffodil:block/permafrost_block",
+    "side": "daffodil:block/permafrost_block",
+    "top": "daffodil:block/permafrost_block"
+  }
+}
