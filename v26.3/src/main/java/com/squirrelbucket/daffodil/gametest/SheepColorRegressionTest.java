@@ -92,6 +92,32 @@ public final class SheepColorRegressionTest {
                         helper.assertTrue(plumSheep.isSheared() && plumWool >= 1 && plumWool <= 3,
                                 "A Plum sheep should shear one to three Plum wool");
 
+                        Sheep mintGreenSheep = helper.spawn(EntityTypes.SHEEP, 5, 1, 1);
+                        ItemStack mintGreenDye = new ItemStack(ModItems.MINT_GREEN_DYE.get());
+                        helper.assertTrue(mintGreenDye.interactLivingEntity(player, mintGreenSheep, InteractionHand.MAIN_HAND)
+                                        == InteractionResult.SUCCESS
+                                        && mintGreenSheep.getColor() == DyeColor.LIME
+                                        && ((CustomWoolColorAccess) mintGreenSheep).daffodil$getCustomWoolColor()
+                                        == CustomDyeColors.MINT_GREEN.getRgb(),
+                                "Mint Green dye should set the custom RGB and Lime carrier on sheep");
+                        helper.assertTrue(com.squirrelbucket.daffodil.core.CustomSheepWool.getWoolItem(
+                                        CustomDyeColors.MINT_GREEN.getRgb()) == ModItems.MINT_GREEN_WOOL_ITEM.get(),
+                                "A Mint Green sheep should map to Mint Green wool");
+                        ItemStack limeDye = new ItemStack(
+                                BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("lime_dye")));
+                        helper.assertTrue(limeDye.interactLivingEntity(player, mintGreenSheep, InteractionHand.MAIN_HAND)
+                                        == InteractionResult.SUCCESS
+                                        && mintGreenSheep.getColor() == DyeColor.LIME
+                                        && ((CustomWoolColorAccess) mintGreenSheep).daffodil$getCustomWoolColor() == -1
+                                        && limeDye.isEmpty(),
+                                "Vanilla Lime dye should replace Mint Green even though it shares the carrier color");
+                        new ItemStack(ModItems.MINT_GREEN_DYE.get())
+                                .interactLivingEntity(player, mintGreenSheep, InteractionHand.MAIN_HAND);
+                        mintGreenSheep.shear(helper.getLevel(), SoundSource.PLAYERS, ItemStack.EMPTY);
+                        int mintGreenWool = countDrops(helper, mintGreenSheep, ModItems.MINT_GREEN_WOOL_ITEM.get());
+                        helper.assertTrue(mintGreenSheep.isSheared() && mintGreenWool >= 1 && mintGreenWool <= 3,
+                                "A Mint Green sheep should shear one to three Mint Green wool");
+
                         sheep.shear(helper.getLevel(), SoundSource.PLAYERS, ItemStack.EMPTY);
                         helper.assertTrue(sheep.isSheared(), "Shearing should leave the sheep sheared");
                         helper.assertTrue(((CustomWoolColorAccess) sheep).daffodil$getCustomWoolColor()

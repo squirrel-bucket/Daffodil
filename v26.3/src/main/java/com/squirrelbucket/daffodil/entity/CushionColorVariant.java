@@ -10,7 +10,8 @@ public enum CushionColorVariant {
     DAFFODIL("daffodil", DyeColor.YELLOW),
     BURGUNDY("burgundy", DyeColor.BROWN),
     SCARLET("scarlet", DyeColor.RED),
-    PLUM("plum", DyeColor.PURPLE);
+    PLUM("plum", DyeColor.PURPLE),
+    MINT_GREEN("mint_green", DyeColor.LIME);
 
     private static final CushionColorVariant[] VALUES = values();
 
@@ -36,6 +37,7 @@ public enum CushionColorVariant {
             case BURGUNDY -> ModItems.BURGUNDY_CUSHION.get();
             case SCARLET -> ModItems.SCARLET_CUSHION.get();
             case PLUM -> ModItems.PLUM_CUSHION.get();
+            case MINT_GREEN -> ModItems.MINT_GREEN_CUSHION.get();
         };
     }
 
@@ -45,6 +47,7 @@ public enum CushionColorVariant {
             case BURGUNDY -> ModBlocks.BURGUNDY_WOOL_BLOCK.get();
             case SCARLET -> ModBlocks.SCARLET_WOOL_BLOCK.get();
             case PLUM -> ModBlocks.PLUM_WOOL_BLOCK.get();
+            case MINT_GREEN -> ModBlocks.MINT_GREEN_WOOL_BLOCK.get();
         };
     }
 

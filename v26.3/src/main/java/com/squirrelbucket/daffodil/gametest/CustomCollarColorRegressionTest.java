@@ -73,6 +73,23 @@ public final class CustomCollarColorRegressionTest {
                                         == CustomDyeColors.SCARLET.getRgb()
                                         && scarletDye.isEmpty(),
                                 "A Scarlet cat collar should keep custom RGB and consume its dye");
+
+                        ItemStack mintGreenDye = new ItemStack(ModItems.MINT_GREEN_DYE.get());
+                        player.setItemInHand(InteractionHand.MAIN_HAND, mintGreenDye);
+                        helper.assertTrue(cat.mobInteract(player, InteractionHand.MAIN_HAND) == InteractionResult.SUCCESS
+                                        && cat.getCollarColor() == DyeColor.LIME
+                                        && ((CustomCollarColorAccess) cat).daffodil$getCustomCollarColor()
+                                        == CustomDyeColors.MINT_GREEN.getRgb()
+                                        && mintGreenDye.isEmpty(),
+                                "Mint Green should dye a cat collar and store its custom RGB");
+                        ItemStack limeDye = new ItemStack(
+                                BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("lime_dye")));
+                        player.setItemInHand(InteractionHand.MAIN_HAND, limeDye);
+                        helper.assertTrue(cat.mobInteract(player, InteractionHand.MAIN_HAND) == InteractionResult.SUCCESS
+                                        && cat.getCollarColor() == DyeColor.LIME
+                                        && ((CustomCollarColorAccess) cat).daffodil$getCustomCollarColor() == -1
+                                        && limeDye.isEmpty(),
+                                "Vanilla Lime should replace the Mint Green custom collar color");
                         helper.succeed();
                     }
                 }, testData);

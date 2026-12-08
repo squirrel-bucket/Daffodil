@@ -36,6 +36,7 @@ public final class CandleFunctionalityRegressionTest {
                         assertCandle(helper, ModBlocks.BURGUNDY_CANDLE.get(), ModItems.BURGUNDY_CANDLE_ITEM.get(), ModBlocks.BURGUNDY_CANDLE_CAKE.get(), "burgundy_candle");
                         assertCandle(helper, ModBlocks.SCARLET_CANDLE.get(), ModItems.SCARLET_CANDLE_ITEM.get(), ModBlocks.SCARLET_CANDLE_CAKE.get(), "scarlet_candle");
                         assertCandle(helper, ModBlocks.PLUM_CANDLE.get(), ModItems.PLUM_CANDLE_ITEM.get(), ModBlocks.PLUM_CANDLE_CAKE.get(), "plum_candle");
+                        assertCandle(helper, ModBlocks.MINT_GREEN_CANDLE.get(), ModItems.MINT_GREEN_CANDLE_ITEM.get(), ModBlocks.MINT_GREEN_CANDLE_CAKE.get(), "mint_green_candle");
                         helper.succeed();
                     }
                 }, testData);

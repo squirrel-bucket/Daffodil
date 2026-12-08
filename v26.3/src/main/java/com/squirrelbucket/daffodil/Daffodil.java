@@ -18,6 +18,7 @@ import com.squirrelbucket.daffodil.gametest.LlamaCarpetFunctionalityRegressionTe
 import com.squirrelbucket.daffodil.gametest.FireworkColorRegressionTest;
 import com.squirrelbucket.daffodil.gametest.SheepColorRegressionTest;
 import com.squirrelbucket.daffodil.core.customBlocks.PermafrostFunctionalityRegressionTest;
+import com.squirrelbucket.daffodil.gametest.GlacialLichenFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.MusicDiscFunctionalityRegressionTest;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -50,6 +51,7 @@ public class Daffodil {
         modEventBus.addListener(FireworkColorRegressionTest::register);
         modEventBus.addListener(SheepColorRegressionTest::register);
         modEventBus.addListener(PermafrostFunctionalityRegressionTest::register);
+        modEventBus.addListener(GlacialLichenFunctionalityRegressionTest::register);
         modEventBus.addListener(MusicDiscFunctionalityRegressionTest::register);
     }
 

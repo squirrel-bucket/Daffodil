@@ -44,6 +44,7 @@ public final class FireworkColorRegressionTest {
                         assertColor(helper, ModItems.BURGUNDY_DYE.get(), CustomDyeColors.BURGUNDY, false);
                         assertColor(helper, ModItems.SCARLET_DYE.get(), CustomDyeColors.SCARLET, false);
                         assertColor(helper, ModItems.PLUM_DYE.get(), CustomDyeColors.PLUM, false);
+                        assertColor(helper, ModItems.MINT_GREEN_DYE.get(), CustomDyeColors.MINT_GREEN, false);
                         assertCarrierColorsRemainVanilla(helper);
                         helper.succeed();
                     }
@@ -128,9 +129,10 @@ public final class FireworkColorRegressionTest {
                 new ItemStack(ModItems.DAFFODIL_DYE.get()), new ItemStack(vanillaDye("yellow")),
                 new ItemStack(ModItems.BURGUNDY_DYE.get()), new ItemStack(vanillaDye("brown")),
                 new ItemStack(ModItems.SCARLET_DYE.get()), new ItemStack(vanillaDye("red")),
-                new ItemStack(ModItems.PLUM_DYE.get()), new ItemStack(vanillaDye("purple"))));
+                new ItemStack(ModItems.PLUM_DYE.get()), new ItemStack(vanillaDye("purple")),
+                new ItemStack(ModItems.MINT_GREEN_DYE.get()), new ItemStack(vanillaDye("lime"))));
         FireworkExplosion explosion = star.get(DataComponents.FIREWORK_EXPLOSION);
-        helper.assertTrue(explosion != null && explosion.colors().size() == 8
+        helper.assertTrue(explosion != null && explosion.colors().size() == 10
                         && explosion.colors().getInt(0) == (CustomDyeColors.DAFFODIL.getRgb() & 0x00FFFFFF)
                         && explosion.colors().getInt(1) == DyeColor.YELLOW.getFireworkColor()
                         && explosion.colors().getInt(2) == (CustomDyeColors.BURGUNDY.getRgb() & 0x00FFFFFF)
@@ -138,7 +140,9 @@ public final class FireworkColorRegressionTest {
                         && explosion.colors().getInt(4) == (CustomDyeColors.SCARLET.getRgb() & 0x00FFFFFF)
                         && explosion.colors().getInt(5) == DyeColor.RED.getFireworkColor()
                         && explosion.colors().getInt(6) == (CustomDyeColors.PLUM.getRgb() & 0x00FFFFFF)
-                        && explosion.colors().getInt(7) == DyeColor.PURPLE.getFireworkColor(),
+                        && explosion.colors().getInt(7) == DyeColor.PURPLE.getFireworkColor()
+                        && explosion.colors().getInt(8) == (CustomDyeColors.MINT_GREEN.getRgb() & 0x00FFFFFF)
+                        && explosion.colors().getInt(9) == DyeColor.LIME.getFireworkColor(),
                 "custom colors should not replace vanilla dyes that share their carrier colors");
     }
 

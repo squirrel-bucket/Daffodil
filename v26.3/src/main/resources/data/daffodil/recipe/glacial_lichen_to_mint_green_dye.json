@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "mint_green_dye",
+  "ingredients": [
+    "daffodil:glacial_lichen"
+  ],
+  "result": {
+    "id": "daffodil:mint_green_dye"
+  }
+}

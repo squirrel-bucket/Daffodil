@@ -47,6 +47,7 @@ public final class ShulkerFunctionalityRegressionTest {
                         assertShulkerBox(helper, ModBlocks.BURGUNDY_SHULKER_BOX.get(), ModItems.BURGUNDY_SHULKER_BOX.get(), CustomDyeColors.BURGUNDY);
                         assertShulkerBox(helper, ModBlocks.SCARLET_SHULKER_BOX.get(), ModItems.SCARLET_SHULKER_BOX.get(), CustomDyeColors.SCARLET);
                         assertShulkerBox(helper, ModBlocks.PLUM_SHULKER_BOX.get(), ModItems.PLUM_SHULKER_BOX.get(), CustomDyeColors.PLUM);
+                        assertShulkerBox(helper, ModBlocks.MINT_GREEN_SHULKER_BOX.get(), ModItems.MINT_GREEN_SHULKER_BOX.get(), CustomDyeColors.MINT_GREEN);
                         assertLivingShulkerDyeing(helper);
                         helper.succeed();
                     }
@@ -85,6 +86,7 @@ public final class ShulkerFunctionalityRegressionTest {
         assertCustomDye(helper, player, shulker, ModItems.DAFFODIL_DYE.get(), CustomDyeColors.DAFFODIL);
         assertCustomDye(helper, player, shulker, ModItems.SCARLET_DYE.get(), CustomDyeColors.SCARLET);
         assertCustomDye(helper, player, shulker, ModItems.PLUM_DYE.get(), CustomDyeColors.PLUM);
+        assertCustomDye(helper, player, shulker, ModItems.MINT_GREEN_DYE.get(), CustomDyeColors.MINT_GREEN);
     }
 
     private static void assertCustomDye(GameTestHelper helper, Player player, Shulker shulker,

@@ -57,6 +57,8 @@ public final class CustomShulkerBoxRenderer implements BlockEntityRenderer<Custo
             color = "scarlet";
         } else if (state.is(ModBlocks.PLUM_SHULKER_BOX.get())) {
             color = "plum";
+        } else if (state.is(ModBlocks.MINT_GREEN_SHULKER_BOX.get())) {
+            color = "mint_green";
         } else {
             return Sheets.DEFAULT_SHULKER_TEXTURE_LOCATION;
         }
