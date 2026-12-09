@@ -27,7 +27,8 @@
     "WolfCollarLayerMixin",
     "CatCollarLayerMixin",
     "ShulkerRenderStateMixin",
-    "ShulkerRendererMixin"
+    "ShulkerRendererMixin",
+    "PermafrostTrimRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

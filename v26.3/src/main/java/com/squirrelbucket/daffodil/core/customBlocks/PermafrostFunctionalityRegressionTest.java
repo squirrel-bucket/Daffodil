@@ -2,17 +2,22 @@ package com.squirrelbucket.daffodil.core.customBlocks;
 
 import com.squirrelbucket.daffodil.core.ModBlocks;
 import com.squirrelbucket.daffodil.core.ModItems;
+import com.squirrelbucket.daffodil.core.PermafrostTrimMaterial;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.BuiltinTestFunctions;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -59,6 +64,14 @@ public final class PermafrostFunctionalityRegressionTest {
                         assertBlockItem(helper, ModBlocks.PERMAFROST_CLUSTER.get(), ModItems.PERMAFROST_CLUSTER_ITEM.get());
                         helper.assertTrue(ModItems.PERMAFROST_SHARD.get() != null,
                                 "permafrost shard item should be registered");
+                        ResourceKey<TrimMaterial> otherMaterial = ResourceKey.create(Registries.TRIM_MATERIAL,
+                                Identifier.fromNamespaceAndPath("daffodil", "other_test_material"));
+                        helper.assertTrue(PermafrostTrimMaterial.isPermafrost(ModItems.PERMAFROST),
+                                "permafrost trim material should be detected");
+                        helper.assertTrue(!PermafrostTrimMaterial.isPermafrost(TrimMaterials.AMETHYST),
+                                "vanilla trim materials should not be detected as permafrost");
+                        helper.assertTrue(!PermafrostTrimMaterial.isPermafrost(otherMaterial),
+                                "other custom trim materials should not be detected as permafrost");
                         String hitboxDifferences = hitboxDifferences(helper,
                                 ModBlocks.SMALL_PERMAFROST_BUD.get(), Blocks.SMALL_AMETHYST_BUD,
                                 ModBlocks.MEDIUM_PERMAFROST_BUD.get(), Blocks.MEDIUM_AMETHYST_BUD,

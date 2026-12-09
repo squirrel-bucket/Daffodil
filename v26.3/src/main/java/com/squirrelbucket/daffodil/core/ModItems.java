@@ -24,6 +24,7 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
@@ -272,6 +273,11 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> MINT_GREEN_CONCRETE_POWDER_ITEM = ITEMS.register("mint_green_concrete_powder",
             () -> new BlockItem(ModBlocks.MINT_GREEN_CONCRETE_POWDER.get(), itemProperties("mint_green_concrete_powder", new Item.Properties())));
 
+    public static final ResourceKey<TrimMaterial> PERMAFROST = ResourceKey.create(
+            Registries.TRIM_MATERIAL,
+            Identifier.fromNamespaceAndPath("daffodil", "permafrost")
+    );
+
     public static final DeferredHolder<Item, Item> PERMAFROST_BLOCK_ITEM = ITEMS.register("permafrost_block",
             () -> new BlockItem(ModBlocks.PERMAFROST_BLOCK.get(), itemProperties("permafrost_block", new Item.Properties())));
     public static final DeferredHolder<Item, Item> POLISHED_PERMAFROST_BLOCK = ITEMS.register("polished_permafrost",
@@ -299,7 +305,8 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> PERMAFROST_CLUSTER_ITEM = ITEMS.register("permafrost_cluster",
             () -> new BlockItem(ModBlocks.PERMAFROST_CLUSTER.get(), itemProperties("permafrost_cluster", new Item.Properties())));
     public static final DeferredHolder<Item, Item> PERMAFROST_SHARD = ITEMS.register("permafrost_shard",
-            () -> new Item(itemProperties("permafrost_shard", new Item.Properties())));
+            () -> new Item(itemProperties("permafrost_shard", new Item.Properties().trimMaterial(PERMAFROST))));
+
     public static final DeferredHolder<Item, Item> GLACIAL_LICHEN_ITEM = ITEMS.register("glacial_lichen",
             () -> new BlockItem(ModBlocks.GLACIAL_LICHEN.get(), itemProperties("glacial_lichen", new Item.Properties())));
 
