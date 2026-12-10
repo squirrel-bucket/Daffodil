@@ -253,5 +253,8 @@
   "item.daffodil.mint_green_concrete_powder": "Mint Green Concrete Powder",
   "block.daffodil.glacial_lichen": "Glacial Lichen",
   "item.daffodil.glacial_lichen": "Glacial Lichen",
-  "trim_material.daffodil.permafrost": "Permafrost Material"
+  "trim_material.daffodil.permafrost": "Permafrost Material",
+
+  "advancements.daffodil.permafrost_leather_boots_on_powder_snow.title": "Doubling Up",
+  "advancements.daffodil.permafrost_leather_boots_on_powder_snow.description": "Walk on Powder Snow wearing Permafrost trimmed Leather Boots."
 }

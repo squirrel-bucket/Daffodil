@@ -15,7 +15,10 @@
     "ShulkerDyeingMixin",
     "FireworkStarRecipeMixin",
     "FireworkStarFadeRecipeMixin",
-    "FireworkExplosionMixin"
+    "FireworkExplosionMixin",
+    "PermafrostBootsMixin",
+    "PermafrostFreezeImmunityMixin",
+    "PermafrostPowderSnowAdvancementMixin"
   ],
   "client": [
     "LoomScreenMixin",
