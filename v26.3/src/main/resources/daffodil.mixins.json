@@ -16,6 +16,7 @@
     "FireworkStarRecipeMixin",
     "FireworkStarFadeRecipeMixin",
     "FireworkExplosionMixin",
+    "LeatherArmorDyeRecipeMixin",
     "PermafrostBootsMixin",
     "PermafrostFreezeImmunityMixin",
     "PermafrostPowderSnowAdvancementMixin"
