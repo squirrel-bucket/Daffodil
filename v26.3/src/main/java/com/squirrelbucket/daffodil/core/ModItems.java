@@ -4,10 +4,12 @@ import com.squirrelbucket.daffodil.client.CustomDyeColors;
 import com.squirrelbucket.daffodil.entity.CushionColorVariant;
 import com.squirrelbucket.daffodil.entity.CustomCushionItem;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -53,6 +55,17 @@ public class ModItems {
             () -> new CustomDyeItem(CustomDyeColors.PLUM, itemProperties("plum_dye", new Item.Properties())));
     public static final DeferredHolder<Item, Item> MINT_GREEN_DYE = ITEMS.register("mint_green_dye",
             () -> new CustomDyeItem(CustomDyeColors.MINT_GREEN, itemProperties("mint_green_dye", new Item.Properties())));
+
+    public static final DeferredHolder<Item, Item> DAFFODIL_BUNDLE = ITEMS.register("daffodil_bundle",
+            () -> new BundleItem(bundleProperties("daffodil_bundle")));
+    public static final DeferredHolder<Item, Item> BURGUNDY_BUNDLE = ITEMS.register("burgundy_bundle",
+            () -> new BundleItem(bundleProperties("burgundy_bundle")));
+    public static final DeferredHolder<Item, Item> SCARLET_BUNDLE = ITEMS.register("scarlet_bundle",
+            () -> new BundleItem(bundleProperties("scarlet_bundle")));
+    public static final DeferredHolder<Item, Item> PLUM_BUNDLE = ITEMS.register("plum_bundle",
+            () -> new BundleItem(bundleProperties("plum_bundle")));
+    public static final DeferredHolder<Item, Item> MINT_GREEN_BUNDLE = ITEMS.register("mint_green_bundle",
+            () -> new BundleItem(bundleProperties("mint_green_bundle")));
 
     public static final DeferredHolder<Item, Item> DAFFODIL_HARNESS = ITEMS.register("daffodil_harness",
             () -> new Item(harnessProperties("daffodil_harness")));
@@ -346,6 +359,11 @@ public class ModItems {
     private static Item.Properties cushionProperties(String name, DyeColor carrierColor) {
         return itemProperties(name, new Item.Properties().stacksTo(16)
                 .component(DataComponents.CUSHION_COLOR, carrierColor));
+    }
+
+    private static Item.Properties bundleProperties(String name) {
+        return itemProperties(name, new Item.Properties().stacksTo(1)
+                .component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY));
     }
 
     private static Item.Properties shulkerBoxProperties(String name, DyeColor carrierColor) {

@@ -17,6 +17,7 @@ import com.squirrelbucket.daffodil.gametest.HarnessFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.LlamaCarpetFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.FireworkColorRegressionTest;
 import com.squirrelbucket.daffodil.gametest.LeatherArmorDyeRegressionTest;
+import com.squirrelbucket.daffodil.gametest.BundleAndSignDyeRegressionTest;
 import com.squirrelbucket.daffodil.gametest.SheepColorRegressionTest;
 import com.squirrelbucket.daffodil.core.customBlocks.PermafrostFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.GlacialLichenFunctionalityRegressionTest;
@@ -52,6 +53,7 @@ public class Daffodil {
         modEventBus.addListener(LlamaCarpetFunctionalityRegressionTest::register);
         modEventBus.addListener(FireworkColorRegressionTest::register);
         modEventBus.addListener(LeatherArmorDyeRegressionTest::register);
+        modEventBus.addListener(BundleAndSignDyeRegressionTest::register);
         modEventBus.addListener(SheepColorRegressionTest::register);
         modEventBus.addListener(PermafrostFunctionalityRegressionTest::register);
         modEventBus.addListener(GlacialLichenFunctionalityRegressionTest::register);

@@ -1,0 +1,156 @@
+{
+  "values": {
+    "daffodil:plum_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "daffodil:stripped_plum_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "daffodil:plum_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "daffodil:stripped_plum_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "daffodil:plum_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:flowering_plum_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:plum_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "daffodil:plum_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "daffodil:plum_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "daffodil:plum_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "daffodil:plum_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "daffodil:plum_door": {
+      "ignite_odds": 5,
+      "burn_odds": 0
+    },
+    "daffodil:plum_trapdoor": {
+      "ignite_odds": 5,
+      "burn_odds": 0
+    },
+    "daffodil:plum_pressure_plate": {
+      "ignite_odds": 5,
+      "burn_odds": 0
+    },
+    "daffodil:plum_sign": {
+      "ignite_odds": 5,
+      "burn_odds": 0
+    },
+    "daffodil:plum_wall_sign": {
+      "ignite_odds": 5,
+      "burn_odds": 0
+    },
+    "daffodil:plum_hanging_sign": {
+      "ignite_odds": 5,
+      "burn_odds": 0
+    },
+    "daffodil:plum_wall_hanging_sign": {
+      "ignite_odds": 5,
+      "burn_odds": 0
+    },
+    "daffodil:daffodil_wool": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:burgundy_wool": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:scarlet_wool": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:plum_wool": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:mint_green_wool": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:daffodil_wool_slab": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:burgundy_wool_slab": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:scarlet_wool_slab": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:plum_wool_slab": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:mint_green_wool_slab": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:daffodil_wool_stairs": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:burgundy_wool_stairs": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:scarlet_wool_stairs": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:plum_wool_stairs": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:mint_green_wool_stairs": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:daffodil_carpet": {
+      "ignite_odds": 60,
+      "burn_odds": 20
+    },
+    "daffodil:burgundy_carpet": {
+      "ignite_odds": 60,
+      "burn_odds": 20
+    },
+    "daffodil:scarlet_carpet": {
+      "ignite_odds": 60,
+      "burn_odds": 20
+    },
+    "daffodil:plum_carpet": {
+      "ignite_odds": 60,
+      "burn_odds": 20
+    },
+    "daffodil:mint_green_carpet": {
+      "ignite_odds": 60,
+      "burn_odds": 20
+    }
+  }
+}
