@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "condition": {"type": "minecraft:survives_explosion"},
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "daffodil:daffodil_bed",
+            "state": {"part": "head"}
+          },
+          "name": "daffodil:daffodil_bed"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "daffodil:blocks/daffodil_bed"
+}

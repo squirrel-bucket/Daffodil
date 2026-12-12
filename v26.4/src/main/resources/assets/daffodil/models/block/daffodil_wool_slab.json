@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "daffodil:block/daffodil_wool",
+    "side": "daffodil:block/daffodil_wool",
+    "top": "daffodil:block/daffodil_wool"
+  }
+}

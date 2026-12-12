@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "daffodil:daffodil_concrete",
+    "daffodil:burgundy_concrete",
+    "daffodil:scarlet_concrete",
+    "daffodil:daffodil_glazed_terracotta",
+    "daffodil:burgundy_glazed_terracotta",
+    "daffodil:scarlet_glazed_terracotta",
+    "daffodil:mint_green_concrete",
+    "daffodil:mint_green_glazed_terracotta",
+    "daffodil:mint_green_terracotta",
+    "daffodil:mint_green_shulker_box",
+    "daffodil:daffodil_shulker_box",
+    "daffodil:burgundy_shulker_box",
+    "daffodil:scarlet_shulker_box",
+    "daffodil:plum_shulker_box",
+    "daffodil:permafrost_block",
+    "daffodil:polished_permafrost",
+    "daffodil:permafrost_stairs",
+    "daffodil:permafrost_slab",
+    "daffodil:permafrost_wall",
+    "daffodil:polished_permafrost_stairs",
+    "daffodil:polished_permafrost_slab",
+    "daffodil:polished_permafrost_wall",
+    "daffodil:budding_permafrost",
+    "daffodil:small_permafrost_bud",
+    "daffodil:medium_permafrost_bud",
+    "daffodil:large_permafrost_bud",
+    "daffodil:permafrost_cluster"
+  ]
+}

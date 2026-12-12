@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "music_disc_borealis",
+  "key": {
+    "E": "daffodil:permafrost_shard",
+    "F": "daffodil:disc_fragment_borealis"
+  },
+  "pattern": [
+    "EFE",
+    "FEF",
+    "EFE"
+  ],
+  "result": {
+    "id": "daffodil:music_disc_borealis"
+  },
+  "show_notification": true
+}

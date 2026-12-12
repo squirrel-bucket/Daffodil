@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "harness",
+  "key": {
+    "L": "minecraft:leather",
+    "G": "minecraft:glass",
+    "W": "daffodil:burgundy_wool"
+  },
+  "pattern": [
+    "LLL",
+    "GWG"
+  ],
+  "result": {
+    "id": "daffodil:burgundy_harness"
+  }
+}

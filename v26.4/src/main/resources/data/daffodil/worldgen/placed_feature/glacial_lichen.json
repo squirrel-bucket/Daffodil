@@ -1,0 +1,31 @@
+{
+  "feature": "daffodil:glacial_lichen",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 50,
+        "min_inclusive": 35
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 12,
+        "min_inclusive": 0
+      },
+      "y": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 12,
+        "min_inclusive": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 12,
+        "min_inclusive": 0
+      }
+    }
+  ]
+}

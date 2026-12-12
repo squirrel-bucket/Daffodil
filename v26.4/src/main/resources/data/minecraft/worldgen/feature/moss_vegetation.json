@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": { "id": "minecraft:flowering_azalea" },
+        "weight": 33
+      },
+      {
+        "data": { "id": "minecraft:azalea" },
+        "weight": 60
+      },
+      {
+        "data": { "id": "minecraft:moss_carpet" },
+        "weight": 211
+      },
+      {
+        "data": { "id": "minecraft:short_grass" },
+        "weight": 418
+      },
+      {
+        "data": { "id": "minecraft:tall_grass" },
+        "weight": 84
+      },
+      {
+        "data": { "id": "daffodil:hibiscus_flower" },
+        "weight": 1
+      }
+    ]
+  }
+}

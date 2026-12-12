@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1.0,"entries":[{"type":"minecraft:item","name":"daffodil:mint_green_concrete_powder"}],"condition":{"type":"minecraft:survives_explosion"}}],"random_sequence":"daffodil:blocks/mint_green_concrete_powder"}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {"G": "minecraft:glass", "D": "daffodil:scarlet_dye"},
+  "pattern": ["GGG", "GDG", "GGG"],
+  "result": {"id": "daffodil:scarlet_stained_glass", "count": 8}
+}

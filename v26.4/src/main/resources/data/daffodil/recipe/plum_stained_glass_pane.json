@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {"G": "daffodil:plum_stained_glass"},
+  "pattern": ["GGG", "GGG"],
+  "result": {"id": "daffodil:plum_stained_glass_pane", "count": 16}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "harness",
+  "ingredients": [
+    "#minecraft:harnesses",
+    "daffodil:plum_dye"
+  ],
+  "result": {
+    "id": "daffodil:plum_harness"
+  }
+}

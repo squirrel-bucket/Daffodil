@@ -1,0 +1,42 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.squirrelbucket.daffodil.mixin",
+  "mixins": [
+    "LoomMenuMixin",
+    "BannerPatternLayersMixin",
+    "DyeItemMixin",
+    "CustomCollarColorMixin",
+    "WolfCollarMixin",
+    "CatCollarMixin",
+    "SheepMixin",
+    "SheepShearingMixin",
+    "ShulkerMixin",
+    "ShulkerDyeingMixin",
+    "FireworkStarRecipeMixin",
+    "FireworkStarFadeRecipeMixin",
+    "FireworkExplosionMixin",
+    "LeatherArmorDyeRecipeMixin",
+    "PermafrostBootsMixin",
+    "PermafrostFreezeImmunityMixin",
+    "PermafrostPowderSnowAdvancementMixin"
+  ],
+  "client": [
+    "LoomScreenMixin",
+    "SheepRenderStateMixin",
+    "SheepRendererMixin",
+    "CustomCollarRenderStateMixin",
+    "WolfCollarRendererMixin",
+    "CatCollarRendererMixin",
+    "WolfCollarLayerMixin",
+    "CatCollarLayerMixin",
+    "ShulkerRenderStateMixin",
+    "ShulkerRendererMixin",
+    "PermafrostTrimRendererMixin",
+    "ClientRendererRegistryMixin",
+    "BannerRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:adventure/sleep_in_bed",
+  "criteria": {
+    "walk_on_powder_snow_with_permafrost_trimmed_leather_boots": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "minecraft:equipment": {
+                  "feet": {
+                    "items": "minecraft:leather_boots"
+                  }
+                }
+              }
+            },
+            {
+              "type": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "minecraft:equipment": {
+                  "feet": {
+                    "predicates": {
+                      "minecraft:trim": {
+                        "material": "daffodil:permafrost"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "minecraft:stepping_on": {
+                  "block": {
+                    "blocks": "minecraft:powder_snow"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.daffodil.permafrost_leather_boots_on_powder_snow.description"
+    },
+    "icon": {
+      "id": "minecraft:leather_boots",
+      "components": {
+        "minecraft:trim": {
+          "material": "daffodil:permafrost",
+          "pattern": "minecraft:coast"
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.daffodil.permafrost_leather_boots_on_powder_snow.title"
+    }
+  },
+  "requirements": [
+    [
+      "walk_on_powder_snow_with_permafrost_trimmed_leather_boots"
+    ]
+  ]
+}

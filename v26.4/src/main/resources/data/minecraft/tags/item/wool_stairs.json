@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "daffodil:daffodil_wool_stairs",
+    "daffodil:burgundy_wool_stairs",
+    "daffodil:scarlet_wool_stairs",
+    "daffodil:plum_wool_stairs",
+    "daffodil:mint_green_wool_stairs"
+  ]
+}

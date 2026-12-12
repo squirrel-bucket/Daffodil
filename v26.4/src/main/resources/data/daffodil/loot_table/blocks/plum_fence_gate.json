@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "daffodil:plum_fence_gate"
+        }
+      ],
+      "condition": {"type": "minecraft:survives_explosion"}
+    }
+  ],
+  "random_sequence": "daffodil:blocks/plum_fence_gate"
+}

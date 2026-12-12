@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#minecraft:candles",
+    "daffodil:plum_dye"
+  ],
+  "result": {
+    "id": "daffodil:plum_candle"
+  }
+}

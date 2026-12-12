@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "daffodil:disc_fragment_borealis"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "daffodil:chests/permafrost_mineshaft_disc_fragment"
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "daffodil:burgundy_wool"
+  },
+  "pattern": [
+    "WWW"
+  ],
+  "result": {
+    "id": "daffodil:burgundy_wool_slab",
+    "count": 6
+  }
+}

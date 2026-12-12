@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bed",
+  "key": {
+    "W": "daffodil:plum_wool",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "WWW",
+    "PPP"
+  ],
+  "result": {
+    "id": "daffodil:plum_bed"
+  }
+}

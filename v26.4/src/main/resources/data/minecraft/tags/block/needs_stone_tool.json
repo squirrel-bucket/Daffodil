@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "daffodil:polished_permafrost",
+    "daffodil:permafrost_stairs",
+    "daffodil:permafrost_slab",
+    "daffodil:permafrost_wall",
+    "daffodil:polished_permafrost_stairs",
+    "daffodil:polished_permafrost_slab",
+    "daffodil:polished_permafrost_wall"
+  ]
+}

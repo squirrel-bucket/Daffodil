@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:multiface_growth",
+  "block": "daffodil:glacial_lichen",
+  "can_be_placed_on": [
+    "daffodil:permafrost_block",
+    "daffodil:budding_permafrost"
+  ],
+  "can_place_on_ceiling": true,
+  "can_place_on_wall": true,
+  "chance_of_spreading": 0.0,
+  "search_range": 20
+}

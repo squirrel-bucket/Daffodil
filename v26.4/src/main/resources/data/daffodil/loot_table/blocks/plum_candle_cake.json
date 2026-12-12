@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "daffodil:plum_candle"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "daffodil:blocks/plum_candle_cake"
+}

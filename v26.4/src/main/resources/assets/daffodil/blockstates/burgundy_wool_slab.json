@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "daffodil:block/burgundy_wool_slab"
+    },
+    "type=double": {
+      "model": "daffodil:block/burgundy_wool"
+    },
+    "type=top": {
+      "model": "daffodil:block/burgundy_wool_slab_top"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "daffodil:daffodil_stained_glass_pane",
+    "daffodil:burgundy_stained_glass_pane",
+    "daffodil:scarlet_stained_glass_pane",
+    "daffodil:plum_stained_glass_pane",
+    "daffodil:mint_green_stained_glass_pane"
+  ]
+}

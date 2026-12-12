@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "daffodil:daffodil_bundle",
+    "daffodil:burgundy_bundle",
+    "daffodil:scarlet_bundle",
+    "daffodil:plum_bundle",
+    "daffodil:mint_green_bundle"
+  ]
+}

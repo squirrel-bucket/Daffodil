@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:sequence",
+  "features": [
+    "daffodil:permafrost_geode_structure",
+    "daffodil:glacial_lichen"
+  ]
+}

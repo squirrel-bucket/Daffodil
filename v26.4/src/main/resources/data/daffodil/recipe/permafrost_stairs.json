@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "permafrost",
+  "key": {"P": "daffodil:permafrost_block"},
+  "pattern": ["P  ", "PP ", "PPP"],
+  "result": {"id": "daffodil:permafrost_stairs", "count": 4},
+  "show_notification": true
+}

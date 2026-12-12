@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "cushion",
+  "key": {
+    "W": "daffodil:plum_wool_slab"
+  },
+  "pattern": [
+    "WWW"
+  ],
+  "result": {
+    "id": "daffodil:plum_cushion"
+  }
+}
