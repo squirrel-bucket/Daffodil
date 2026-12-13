@@ -7,6 +7,10 @@
     "daffodil:plum_button",
     "daffodil:daffodil_carpet",
     "daffodil:burgundy_carpet",
-    "daffodil:scarlet_carpet"
+    "daffodil:scarlet_carpet",
+    "daffodil:charged_glowstone_wire",
+    "daffodil:layered_dust_wire",
+    "daffodil:charged_glowstone_repeater",
+    "daffodil:charged_glowstone_comparator"
   ]
 }

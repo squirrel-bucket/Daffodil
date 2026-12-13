@@ -8,6 +8,12 @@ import com.squirrelbucket.daffodil.core.customBlocks.CustomShulkerBoxBlock;
 import com.squirrelbucket.daffodil.core.customBlocks.customBerryBushBlock;
 import com.squirrelbucket.daffodil.core.customBlocks.HibiscusFlowerBlock;
 import com.squirrelbucket.daffodil.core.customBlocks.PermafrostBuddingBlock;
+import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneWireBlock;
+import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneBlock;
+import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneLampBlock;
+import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneTorchBlock;
+import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneWallTorchBlock;
+import com.squirrelbucket.daffodil.core.customBlocks.LayeredDustWireBlock;
 import com.squirrelbucket.daffodil.core.plum.PlumSaplingBlock;
 import com.squirrelbucket.daffodil.core.plum.PlumCeilingHangingSignBlock;
 import com.squirrelbucket.daffodil.core.plum.PlumStandingSignBlock;
@@ -293,6 +299,26 @@ public class ModBlocks {
             () -> new AmethystClusterBlock(5, 10, blockProperties("large_permafrost_bud", BlockBehaviour.Properties.ofFullCopy(Blocks.LARGE_AMETHYST_BUD))));
     public static final DeferredHolder<Block, Block> PERMAFROST_CLUSTER = BLOCKS.register("permafrost_cluster",
             () -> new AmethystClusterBlock(7, 10, blockProperties("permafrost_cluster", BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER))));
+
+
+    public static final DeferredHolder<Block, Block> CHARGED_GLOWSTONE = BLOCKS.register("charged_glowstone",
+            () -> new Block(blockProperties("charged_glowstone", BlockBehaviour.Properties.ofFullCopy(Blocks.GLOWSTONE))));
+    public static final DeferredHolder<Block, Block> CHARGED_GLOWSTONE_BLOCK = BLOCKS.register("charged_glowstone_block",
+            () -> new ChargedGlowstoneBlock(blockProperties("charged_glowstone_block", BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_BLOCK))));
+    public static final DeferredHolder<Block, Block> CHARGED_GLOWSTONE_WIRE = BLOCKS.register("charged_glowstone_wire",
+            () -> new ChargedGlowstoneWireBlock(blockProperties("charged_glowstone_wire", BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WIRE))));
+    public static final DeferredHolder<Block, Block> LAYERED_DUST_WIRE = BLOCKS.register("layered_dust_wire",
+            () -> new LayeredDustWireBlock(blockProperties("layered_dust_wire", BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WIRE))));
+    public static final DeferredHolder<Block, Block> CHARGED_GLOWSTONE_REPEATER = BLOCKS.register("charged_glowstone_repeater",
+            () -> new RepeaterBlock(blockProperties("charged_glowstone_repeater", BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER))));
+    public static final DeferredHolder<Block, Block> CHARGED_GLOWSTONE_COMPARATOR = BLOCKS.register("charged_glowstone_comparator",
+            () -> new ComparatorBlock(blockProperties("charged_glowstone_comparator", BlockBehaviour.Properties.ofFullCopy(Blocks.COMPARATOR))));
+    public static final DeferredHolder<Block, Block> CHARGED_GLOWSTONE_LAMP = BLOCKS.register("charged_glowstone_lamp",
+            () -> new ChargedGlowstoneLampBlock(blockProperties("charged_glowstone_lamp", BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP))));
+    public static final DeferredHolder<Block, Block> CHARGED_GLOWSTONE_TORCH = BLOCKS.register("charged_glowstone_torch",
+            () -> new ChargedGlowstoneTorchBlock(blockProperties("charged_glowstone_torch", BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_TORCH))));
+    public static final DeferredHolder<Block, Block> CHARGED_GLOWSTONE_WALL_TORCH = BLOCKS.register("charged_glowstone_wall_torch",
+            () -> new ChargedGlowstoneWallTorchBlock(blockProperties("charged_glowstone_wall_torch", BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WALL_TORCH))));
 
 
     private static BlockBehaviour.Properties blockProperties(String name, BlockBehaviour.Properties properties) {

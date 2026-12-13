@@ -1,6 +1,7 @@
 package com.squirrelbucket.daffodil.core;
 
 import com.squirrelbucket.daffodil.client.CustomDyeColors;
+import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneTorchItem;
 import com.squirrelbucket.daffodil.entity.CushionColorVariant;
 import com.squirrelbucket.daffodil.entity.CustomCushionItem;
 import net.minecraft.world.item.BlockItem;
@@ -322,6 +323,24 @@ public class ModItems {
 
     public static final DeferredHolder<Item, Item> GLACIAL_LICHEN_ITEM = ITEMS.register("glacial_lichen",
             () -> new BlockItem(ModBlocks.GLACIAL_LICHEN.get(), itemProperties("glacial_lichen", new Item.Properties())));
+
+    public static final DeferredHolder<Item, Item> CHARGED_GLOWSTONE_ITEM = ITEMS.register("charged_glowstone",
+            () -> new BlockItem(ModBlocks.CHARGED_GLOWSTONE.get(), itemProperties("charged_glowstone", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> CHARGED_GLOWSTONE_BLOCK_ITEM = ITEMS.register("charged_glowstone_block",
+            () -> new BlockItem(ModBlocks.CHARGED_GLOWSTONE_BLOCK.get(), itemProperties("charged_glowstone_block", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> CHARGED_GLOWSTONE_DUST = ITEMS.register("charged_glowstone_dust",
+            () -> new BlockItem(ModBlocks.CHARGED_GLOWSTONE_WIRE.get(), itemProperties("charged_glowstone_dust", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> CHARGED_GLOWSTONE_REPEATER = ITEMS.register("charged_glowstone_repeater",
+            () -> new BlockItem(ModBlocks.CHARGED_GLOWSTONE_REPEATER.get(), itemProperties("charged_glowstone_repeater", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> CHARGED_GLOWSTONE_COMPARATOR = ITEMS.register("charged_glowstone_comparator",
+            () -> new BlockItem(ModBlocks.CHARGED_GLOWSTONE_COMPARATOR.get(), itemProperties("charged_glowstone_comparator", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> CHARGED_GLOWSTONE_LAMP = ITEMS.register("charged_glowstone_lamp",
+            () -> new BlockItem(ModBlocks.CHARGED_GLOWSTONE_LAMP.get(), itemProperties("charged_glowstone_lamp", new Item.Properties())));
+    public static final DeferredHolder<Item, Item> CHARGED_GLOWSTONE_TORCH = ITEMS.register("charged_glowstone_torch",
+            () -> new ChargedGlowstoneTorchItem(ModBlocks.CHARGED_GLOWSTONE_TORCH.get(),
+                    ModBlocks.CHARGED_GLOWSTONE_WALL_TORCH.get(),
+                    itemProperties("charged_glowstone_torch", new Item.Properties())));
+
 
     private static Item.Properties itemProperties(String name, Item.Properties properties) {
         return properties.setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MODID, name)));

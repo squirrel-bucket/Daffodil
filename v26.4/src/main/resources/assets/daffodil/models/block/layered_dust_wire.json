@@ -1,0 +1,56 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "daffodil:block/charged_glowstone_dust_dot",
+    "red_line": {
+      "sprite": "minecraft:block/redstone_dust_line1",
+      "force_translucent": true
+    },
+    "charged_line": {
+      "sprite": "daffodil:block/charged_glowstone_dust_line1",
+      "force_translucent": true
+    },
+    "overlay": {
+      "sprite": "minecraft:block/redstone_dust_overlay",
+      "force_translucent": true
+    }
+  },
+  "elements": [
+    {
+      "from": [0, 0.502, 0],
+      "to": [16, 0.502, 16],
+      "shade_direction_override": "up",
+      "faces": {
+        "up": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#red_line", "tintindex": 0},
+        "down": {"uv": [0, 16, 16, 0], "rotation": 90, "texture": "#red_line", "tintindex": 0}
+      }
+    },
+    {
+      "from": [0, 0.503, 0],
+      "to": [16, 0.503, 16],
+      "shade_direction_override": "up",
+      "faces": {
+        "up": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#overlay"},
+        "down": {"uv": [0, 16, 16, 0], "rotation": 90, "texture": "#overlay"}
+      }
+    },
+    {
+      "from": [6, 0.5, 0],
+      "to": [10, 0.5, 16],
+      "shade_direction_override": "up",
+      "faces": {
+        "up": {"uv": [6, 0, 10, 16], "texture": "#charged_line", "tintindex": 1},
+        "down": {"uv": [6, 16, 10, 0], "texture": "#charged_line", "tintindex": 1}
+      }
+    },
+    {
+      "from": [6, 0.501, 0],
+      "to": [10, 0.501, 16],
+      "shade_direction_override": "up",
+      "faces": {
+        "up": {"uv": [6, 0, 10, 16], "texture": "#overlay"},
+        "down": {"uv": [6, 16, 10, 0], "texture": "#overlay"}
+      }
+    }
+  ]
+}

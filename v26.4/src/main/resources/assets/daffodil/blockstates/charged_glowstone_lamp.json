@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "daffodil:block/charged_glowstone_lamp"
+    },
+    "lit=true": {
+      "model": "daffodil:block/charged_glowstone_lamp_on"
+    }
+  }
+}

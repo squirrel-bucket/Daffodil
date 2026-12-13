@@ -260,6 +260,23 @@
   "item.daffodil.glacial_lichen": "Glacial Lichen",
   "trim_material.daffodil.permafrost": "Permafrost Material",
 
+  "block.daffodil.charged_glowstone": "Charged Glowstone",
+  "item.daffodil.charged_glowstone": "Charged Glowstone",
+  "block.daffodil.charged_glowstone_block": "Charged Glowstone Block",
+  "item.daffodil.charged_glowstone_block": "Charged Glowstone Block",
+  "block.daffodil.charged_glowstone_wire": "Charged Glowstone Wire",
+  "item.daffodil.charged_glowstone_dust": "Charged Glowstone Dust",
+  "block.daffodil.layered_dust_wire": "Layered Dust Wire",
+  "block.daffodil.charged_glowstone_repeater": "Charged Glowstone Repeater",
+  "item.daffodil.charged_glowstone_repeater": "Charged Glowstone Repeater",
+  "block.daffodil.charged_glowstone_comparator": "Charged Glowstone Comparator",
+  "item.daffodil.charged_glowstone_comparator": "Charged Glowstone Comparator",
+  "block.daffodil.charged_glowstone_lamp": "Charged Glowstone Lamp",
+  "item.daffodil.charged_glowstone_lamp": "Charged Glowstone Lamp",
+  "block.daffodil.charged_glowstone_torch": "Charged Glowstone Torch",
+  "block.daffodil.charged_glowstone_wall_torch": "Charged Glowstone Wall Torch",
+  "item.daffodil.charged_glowstone_torch": "Charged Glowstone Torch",
+
   "advancements.daffodil.permafrost_leather_boots_on_powder_snow.title": "Doubling Up",
   "advancements.daffodil.permafrost_leather_boots_on_powder_snow.description": "Walk on Powder Snow wearing Permafrost trimmed Leather Boots."
 }

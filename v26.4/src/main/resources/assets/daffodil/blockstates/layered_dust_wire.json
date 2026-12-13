@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "redstone_axis=x": {
+      "model": "daffodil:block/layered_dust_wire"
+    },
+    "redstone_axis=z": {
+      "model": "daffodil:block/layered_dust_wire",
+      "y": 90
+    }
+  }
+}

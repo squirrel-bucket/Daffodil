@@ -12,6 +12,8 @@ import com.squirrelbucket.daffodil.gametest.CustomBannerPatternColorRegressionTe
 import com.squirrelbucket.daffodil.gametest.CustomCollarColorRegressionTest;
 import com.squirrelbucket.daffodil.gametest.CushionFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.CandleFunctionalityRegressionTest;
+import com.squirrelbucket.daffodil.gametest.ChargedGlowstoneRegressionTest;
+import com.squirrelbucket.daffodil.gametest.ChargedGlowstoneWorldgenRegressionTest;
 import com.squirrelbucket.daffodil.gametest.ShulkerFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.HarnessFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.LlamaCarpetFunctionalityRegressionTest;
@@ -23,10 +25,17 @@ import com.squirrelbucket.daffodil.core.customBlocks.PermafrostFunctionalityRegr
 import com.squirrelbucket.daffodil.gametest.GlacialLichenFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.MusicDiscFunctionalityRegressionTest;
 import com.squirrelbucket.daffodil.gametest.PowderSnowAdvancementRegressionTest;
+import com.squirrelbucket.daffodil.mixin.ChargedGlowstoneComparatorMixin;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Mod(Daffodil.MODID)
 public class Daffodil {
@@ -44,10 +53,13 @@ public class Daffodil {
         ModMapDecorationTypes.TYPES.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(CustomBannerPatternColorRegressionTest::register);
         modEventBus.addListener(CustomCollarColorRegressionTest::register);
         modEventBus.addListener(CushionFunctionalityRegressionTest::register);
         modEventBus.addListener(CandleFunctionalityRegressionTest::register);
+        modEventBus.addListener(ChargedGlowstoneRegressionTest::register);
+        modEventBus.addListener(ChargedGlowstoneWorldgenRegressionTest::register);
         modEventBus.addListener(ShulkerFunctionalityRegressionTest::register);
         modEventBus.addListener(HarnessFunctionalityRegressionTest::register);
         modEventBus.addListener(LlamaCarpetFunctionalityRegressionTest::register);
@@ -65,5 +77,14 @@ public class Daffodil {
         if (event.getTabKey().equals(ModCreativeTabs.DAFFODIL_TAB_KEY)) {
             ModItems.ITEMS.getEntries().forEach(item -> event.accept(item.get()));
         }
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            ChargedGlowstoneComparatorMixin accessor = (ChargedGlowstoneComparatorMixin)(Object)BlockEntityTypes.COMPARATOR;
+            Set<Block> validBlocks = new HashSet<>(accessor.daffodil$getValidBlocks());
+            validBlocks.add(ModBlocks.CHARGED_GLOWSTONE_COMPARATOR.get());
+            accessor.daffodil$setValidBlocks(Set.copyOf(validBlocks));
+        });
     }
 }

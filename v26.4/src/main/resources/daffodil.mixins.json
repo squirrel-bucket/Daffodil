@@ -19,7 +19,15 @@
     "LeatherArmorDyeRecipeMixin",
     "PermafrostBootsMixin",
     "PermafrostFreezeImmunityMixin",
-    "PermafrostPowderSnowAdvancementMixin"
+    "PermafrostPowderSnowAdvancementMixin",
+    "ChargedGlowstoneComparatorMixin",
+    "ChargedGlowstoneDiodeInputMixin",
+    "ChargedGlowstoneSignalGetterMixin",
+    "ChargedGlowstoneSignalIsolationMixin",
+    "ChargedGlowstoneWireConnectionMixin",
+    "ChargedGlowstoneClusterMixin",
+    "LayeredDustWireEvaluatorMixin",
+    "LayeredDustWireInteractionMixin"
   ],
   "client": [
     "LoomScreenMixin",
