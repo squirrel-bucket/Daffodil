@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "daffodil:lava_coral_reef",
+  "step": "vegetal_decoration"
+}

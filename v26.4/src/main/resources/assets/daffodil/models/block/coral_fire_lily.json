@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "daffodil:block/coral_fire_lily"
+  }
+}

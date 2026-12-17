@@ -1,10 +1,13 @@
 package com.squirrelbucket.daffodil.client;
 
+import com.squirrelbucket.daffodil.client.renderer.BlackenedConduitItemRenderer;
 import com.squirrelbucket.daffodil.client.renderer.CustomBannerItemRenderer;
 import com.squirrelbucket.daffodil.client.renderer.CustomBannerRenderer;
 import com.squirrelbucket.daffodil.client.renderer.CustomCushionRenderer;
 import com.squirrelbucket.daffodil.client.renderer.CustomShulkerBoxRenderer;
 import com.squirrelbucket.daffodil.client.renderer.PlumBoatRenderer;
+import com.squirrelbucket.daffodil.entity.NetherTropicalFishEntity;
+import com.squirrelbucket.daffodil.entity.NetherTropicalFishRenderer;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
@@ -28,9 +31,13 @@ public final class ClientRegistryEvents {
         registerEntityRenderer("plum_boat", context -> new PlumBoatRenderer(context, false));
         registerEntityRenderer("plum_chest_boat", context -> new PlumBoatRenderer(context, true));
         registerEntityRenderer("custom_cushion", CustomCushionRenderer::new);
+        registerEntityRenderer("nether_tropical_fish", NetherTropicalFishRenderer::new);
         Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                 Identifier.fromNamespaceAndPath("daffodil", "custom_banner"),
                 CustomBannerItemRenderer.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Identifier.fromNamespaceAndPath("daffodil", "blackened_conduit"),
+                BlackenedConduitItemRenderer.Unbaked.MAP_CODEC);
     }
 
     private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(

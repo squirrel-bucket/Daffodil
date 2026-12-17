@@ -38,6 +38,7 @@ public final class LlamaCarpetFunctionalityRegressionTest {
                         assertCarpet(helper, ModItems.SCARLET_CARPET_ITEM.get(), "scarlet_carpet");
                         assertCarpet(helper, ModItems.PLUM_CARPET_ITEM.get(), "plum_carpet");
                         assertCarpet(helper, ModItems.MINT_GREEN_CARPET_ITEM.get(), "mint_green_carpet");
+                        assertCarpet(helper, ModItems.CORAL_CARPET_ITEM.get(), "coral_carpet");
                         helper.succeed();
                     }
                 }, testData);

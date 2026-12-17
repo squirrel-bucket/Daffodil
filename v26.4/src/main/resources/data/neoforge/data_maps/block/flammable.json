@@ -151,6 +151,166 @@
     "daffodil:mint_green_carpet": {
       "ignite_odds": 60,
       "burn_odds": 20
+    },
+    "daffodil:coral_wool": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:coral_wool_slab": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:coral_wool_stairs": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "daffodil:coral_carpet": {
+      "ignite_odds": 60,
+      "burn_odds": 20
+    },
+    "daffodil:carnation_coral_block": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_carnation_coral_block": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:carnation_coral": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_carnation_coral": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:carnation_coral_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_carnation_coral_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:carnation_coral_wall_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_carnation_coral_wall_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:montipora_coral_block": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_montipora_coral_block": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:montipora_coral": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_montipora_coral": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:montipora_coral_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_montipora_coral_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:montipora_coral_wall_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_montipora_coral_wall_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:sea_whip_coral_block": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_sea_whip_coral_block": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:sea_whip_coral": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_sea_whip_coral": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:sea_whip_coral_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_sea_whip_coral_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:sea_whip_coral_wall_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_sea_whip_coral_wall_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:sun_coral_block": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_sun_coral_block": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:sun_coral": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_sun_coral": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:sun_coral_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_sun_coral_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:sun_coral_wall_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_sun_coral_wall_fan": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:coral_fire_lily": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:orange_fire_lily": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:dead_fire_lily": {
+      "ignite_odds": 0,
+      "burn_odds": 0
+    },
+    "daffodil:blackened_conduit": {
+      "ignite_odds": 0,
+      "burn_odds": 0
     }
   }
 }

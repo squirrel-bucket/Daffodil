@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "minecraft:cobblestone",
+    "R": "#daffodil:redstone_ingredients",
+    "T": "#minecraft:planks",
+    "X": "minecraft:iron_ingot"
+  },
+  "pattern": ["TTT", "#X#", "#R#"],
+  "result": {"id": "minecraft:piston"}
+}

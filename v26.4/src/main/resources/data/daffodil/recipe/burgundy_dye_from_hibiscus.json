@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "burgundy_dye",
+  "ingredients": [
+    "daffodil:hibiscus_flower"
+  ],
+  "result": {
+    "id": "daffodil:burgundy_dye"
+  }
+}

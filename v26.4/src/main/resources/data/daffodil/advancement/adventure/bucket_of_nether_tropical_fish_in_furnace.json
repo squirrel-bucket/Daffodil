@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "daffodil:nether_tropical_fish_bucket",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.daffodil.bucket_of_nether_tropical_fish_in_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.daffodil.bucket_of_nether_tropical_fish_in_furnace.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "bucket_of_nether_tropical_fish_in_furnace": {
+      "conditions": {
+        "fuel": {
+          "items": "daffodil:nether_tropical_fish_bucket"
+        }
+
+      },
+      "trigger": "daffodil:furnace_fuel"
+    }
+  }
+}

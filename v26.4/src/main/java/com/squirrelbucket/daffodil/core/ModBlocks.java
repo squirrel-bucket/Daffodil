@@ -1,19 +1,7 @@
 package com.squirrelbucket.daffodil.core;
 
 import com.squirrelbucket.daffodil.client.CustomDyeColors;
-import com.squirrelbucket.daffodil.core.customBlocks.customBannerBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.customWallBannerBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.customBedBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.CustomShulkerBoxBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.customBerryBushBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.HibiscusFlowerBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.PermafrostBuddingBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneWireBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneLampBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneTorchBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.ChargedGlowstoneWallTorchBlock;
-import com.squirrelbucket.daffodil.core.customBlocks.LayeredDustWireBlock;
+import com.squirrelbucket.daffodil.core.customBlocks.*;
 import com.squirrelbucket.daffodil.core.plum.PlumSaplingBlock;
 import com.squirrelbucket.daffodil.core.plum.PlumCeilingHangingSignBlock;
 import com.squirrelbucket.daffodil.core.plum.PlumStandingSignBlock;
@@ -82,7 +70,7 @@ public class ModBlocks {
             () -> new PlumWallHangingSignBlock(blockProperties("plum_wall_hanging_sign", BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN)), ModWoodTypes.PLUM_WOOD_TYPE));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_BLOCK = BLOCKS.register("daffodil_flower",
-            () -> new FlowerBlock(MobEffects.NAUSEA, 5.0F, blockProperties("daffodil_flower", BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY))));
+            () -> new SelfDroppingFlowerBlock(MobEffects.NAUSEA, 5.0F, blockProperties("daffodil_flower", BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY))));
     public static final DeferredHolder<Block, Block> HIBISCUS_BLOCK = BLOCKS.register("hibiscus_flower",
             () -> new HibiscusFlowerBlock(MobEffects.REGENERATION, 5.0F, blockProperties("hibiscus_flower", BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY))
                     .lightLevel(blockState -> 7)));
@@ -105,6 +93,8 @@ public class ModBlocks {
             () -> new Block(blockProperties("scarlet_wool", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_WOOL_BLOCK = BLOCKS.register("mint_green_wool",
             () -> new Block(blockProperties("mint_green_wool", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> CORAL_WOOL_BLOCK = BLOCKS.register("coral_wool",
+            () -> new Block(blockProperties("coral_wool", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_WOOL_SLAB = BLOCKS.register("daffodil_wool_slab",
             () -> new SlabBlock(blockProperties("daffodil_wool_slab", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
@@ -116,6 +106,8 @@ public class ModBlocks {
             () -> new SlabBlock(blockProperties("plum_wool_slab", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_WOOL_SLAB = BLOCKS.register("mint_green_wool_slab",
             () -> new SlabBlock(blockProperties("mint_green_wool_slab", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> CORAL_WOOL_SLAB = BLOCKS.register("coral_wool_slab",
+            () -> new SlabBlock(blockProperties("coral_wool_slab", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_WOOL_STAIRS = BLOCKS.register("daffodil_wool_stairs",
             () -> new StairBlock(DAFFODIL_WOOL_BLOCK.get().defaultBlockState(), blockProperties("daffodil_wool_stairs", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
@@ -127,6 +119,8 @@ public class ModBlocks {
             () -> new StairBlock(PLUM_WOOL_BLOCK.get().defaultBlockState(), blockProperties("plum_wool_stairs", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_WOOL_STAIRS = BLOCKS.register("mint_green_wool_stairs",
             () -> new StairBlock(MINT_GREEN_WOOL_BLOCK.get().defaultBlockState(), blockProperties("mint_green_wool_stairs", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> CORAL_WOOL_STAIRS = BLOCKS.register("coral_wool_stairs",
+            () -> new StairBlock(CORAL_WOOL_BLOCK.get().defaultBlockState(), blockProperties("coral_wool_stairs", BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.WHITE)))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_STAINED_GLASS = BLOCKS.register("daffodil_stained_glass",
             () -> new Block(blockProperties("daffodil_stained_glass", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS.pick(DyeColor.WHITE)))));
@@ -138,6 +132,8 @@ public class ModBlocks {
             () -> new Block(blockProperties("plum_stained_glass", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_STAINED_GLASS = BLOCKS.register("mint_green_stained_glass",
             () -> new Block(blockProperties("mint_green_stained_glass", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> CORAL_STAINED_GLASS = BLOCKS.register("coral_stained_glass",
+            () -> new Block(blockProperties("coral_stained_glass", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS.pick(DyeColor.WHITE)))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_STAINED_GLASS_PANE = BLOCKS.register("daffodil_stained_glass_pane",
             () -> new StainedGlassPaneBlock(DyeColor.WHITE, blockProperties("daffodil_stained_glass_pane", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.pick(DyeColor.WHITE)))));
@@ -149,6 +145,8 @@ public class ModBlocks {
             () -> new StainedGlassPaneBlock(DyeColor.WHITE, blockProperties("plum_stained_glass_pane", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_STAINED_GLASS_PANE = BLOCKS.register("mint_green_stained_glass_pane",
             () -> new StainedGlassPaneBlock(DyeColor.WHITE, blockProperties("mint_green_stained_glass_pane", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> CORAL_STAINED_GLASS_PANE = BLOCKS.register("coral_stained_glass_pane",
+            () -> new StainedGlassPaneBlock(DyeColor.WHITE, blockProperties("coral_stained_glass_pane", BlockBehaviour.Properties.ofFullCopy(Blocks.STAINED_GLASS_PANE.pick(DyeColor.WHITE)))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_CANDLE = BLOCKS.register("daffodil_candle",
             () -> new CandleBlock(blockProperties("daffodil_candle", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE))));
@@ -160,6 +158,8 @@ public class ModBlocks {
             () -> new CandleBlock(blockProperties("plum_candle", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_CANDLE = BLOCKS.register("mint_green_candle",
             () -> new CandleBlock(blockProperties("mint_green_candle", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE))));
+    public static final DeferredHolder<Block, Block> CORAL_CANDLE = BLOCKS.register("coral_candle",
+            () -> new CandleBlock(blockProperties("coral_candle", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_CANDLE_CAKE = BLOCKS.register("daffodil_candle_cake",
             () -> new CandleCakeBlock((CandleBlock) DAFFODIL_CANDLE.get(), blockProperties("daffodil_candle_cake", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE_CAKE))));
@@ -171,6 +171,8 @@ public class ModBlocks {
             () -> new CandleCakeBlock((CandleBlock) PLUM_CANDLE.get(), blockProperties("plum_candle_cake", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE_CAKE))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_CANDLE_CAKE = BLOCKS.register("mint_green_candle_cake",
             () -> new CandleCakeBlock((CandleBlock) MINT_GREEN_CANDLE.get(), blockProperties("mint_green_candle_cake", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE_CAKE))));
+    public static final DeferredHolder<Block, Block> CORAL_CANDLE_CAKE = BLOCKS.register("coral_candle_cake",
+            () -> new CandleCakeBlock((CandleBlock) CORAL_CANDLE.get(), blockProperties("coral_candle_cake", BlockBehaviour.Properties.ofFullCopy(Blocks.CANDLE_CAKE))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_SHULKER_BOX = BLOCKS.register("daffodil_shulker_box",
             () -> new CustomShulkerBoxBlock(CustomDyeColors.DAFFODIL.getVanillaCarrier(), blockProperties("daffodil_shulker_box", BlockBehaviour.Properties.ofFullCopy(Blocks.SHULKER_BOX))));
@@ -182,6 +184,8 @@ public class ModBlocks {
             () -> new CustomShulkerBoxBlock(CustomDyeColors.PLUM.getVanillaCarrier(), blockProperties("plum_shulker_box", BlockBehaviour.Properties.ofFullCopy(Blocks.SHULKER_BOX))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_SHULKER_BOX = BLOCKS.register("mint_green_shulker_box",
             () -> new CustomShulkerBoxBlock(CustomDyeColors.MINT_GREEN.getVanillaCarrier(), blockProperties("mint_green_shulker_box", BlockBehaviour.Properties.ofFullCopy(Blocks.SHULKER_BOX))));
+    public static final DeferredHolder<Block, Block> CORAL_SHULKER_BOX = BLOCKS.register("coral_shulker_box",
+            () -> new CustomShulkerBoxBlock(CustomDyeColors.CORAL.getVanillaCarrier(), blockProperties("coral_shulker_box", BlockBehaviour.Properties.ofFullCopy(Blocks.SHULKER_BOX))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_CARPET_BLOCK = BLOCKS.register("daffodil_carpet",
             () -> new ModCarpetBlock(blockProperties("daffodil_carpet", BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.pick(DyeColor.WHITE)))));
@@ -193,6 +197,8 @@ public class ModBlocks {
             () -> new ModCarpetBlock(blockProperties("scarlet_carpet", BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_CARPET_BLOCK = BLOCKS.register("mint_green_carpet",
             () -> new ModCarpetBlock(blockProperties("mint_green_carpet", BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> CORAL_CARPET_BLOCK = BLOCKS.register("coral_carpet",
+            () -> new ModCarpetBlock(blockProperties("coral_carpet", BlockBehaviour.Properties.ofFullCopy(Blocks.CARPET.pick(DyeColor.WHITE)))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_BANNER = BLOCKS.register("daffodil_banner",
             () -> new customBannerBlock(CustomDyeColors.DAFFODIL, blockProperties("daffodil_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
@@ -204,6 +210,9 @@ public class ModBlocks {
             () -> new customBannerBlock(CustomDyeColors.SCARLET, blockProperties("scarlet_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
     public static final DeferredHolder<Block, Block> MINT_GREEN_BANNER = BLOCKS.register("mint_green_banner",
             () -> new customBannerBlock(CustomDyeColors.MINT_GREEN, blockProperties("mint_green_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
+    public static final DeferredHolder<Block, Block> CORAL_BANNER = BLOCKS.register("coral_banner",
+            () -> new customBannerBlock(CustomDyeColors.CORAL, blockProperties("coral_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
+
     public static final DeferredHolder<Block, Block> DAFFODIL_WALL_BANNER = BLOCKS.register("daffodil_wall_banner",
             () -> new customWallBannerBlock(CustomDyeColors.DAFFODIL, blockProperties("daffodil_wall_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
     public static final DeferredHolder<Block, Block> PLUM_WALL_BANNER = BLOCKS.register("plum_wall_banner",
@@ -214,6 +223,8 @@ public class ModBlocks {
             () -> new customWallBannerBlock(CustomDyeColors.BURGUNDY, blockProperties("burgundy_wall_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
     public static final DeferredHolder<Block, Block> MINT_GREEN_WALL_BANNER = BLOCKS.register("mint_green_wall_banner",
             () -> new customWallBannerBlock(CustomDyeColors.MINT_GREEN, blockProperties("mint_green_wall_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
+    public static final DeferredHolder<Block, Block> CORAL_WALL_BANNER = BLOCKS.register("coral_wall_banner",
+            () -> new customWallBannerBlock(CustomDyeColors.CORAL, blockProperties("coral_wall_banner", BlockBehaviour.Properties.of()).strength(1.0F)));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_BED = BLOCKS.register("daffodil_bed",
             () -> new customBedBlock(CustomDyeColors.DAFFODIL, blockProperties("daffodil_bed", BlockBehaviour.Properties.ofFullCopy(Blocks.BED.pick(DyeColor.WHITE)))));
@@ -225,6 +236,8 @@ public class ModBlocks {
             () -> new customBedBlock(CustomDyeColors.SCARLET, blockProperties("scarlet_bed", BlockBehaviour.Properties.ofFullCopy(Blocks.BED.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_BED = BLOCKS.register("mint_green_bed",
             () -> new customBedBlock(CustomDyeColors.MINT_GREEN, blockProperties("mint_green_bed", BlockBehaviour.Properties.ofFullCopy(Blocks.BED.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> CORAL_BED = BLOCKS.register("coral_bed",
+            () -> new customBedBlock(CustomDyeColors.CORAL, blockProperties("coral_bed", BlockBehaviour.Properties.ofFullCopy(Blocks.BED.pick(DyeColor.WHITE)))));
     
     public static final DeferredHolder<Block, Block> DAFFODIL_TERRACOTTA = BLOCKS.register("daffodil_terracotta",
             () -> new Block(blockProperties("daffodil_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)))));
@@ -236,6 +249,8 @@ public class ModBlocks {
             () -> new Block(blockProperties("scarlet_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_TERRACOTTA = BLOCKS.register("mint_green_terracotta",
             () -> new Block(blockProperties("mint_green_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)))));
+    public static final DeferredHolder<Block, Block> CORAL_TERRACOTTA = BLOCKS.register("coral_terracotta",
+            () -> new Block(blockProperties("coral_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.DYED_TERRACOTTA.pick(DyeColor.RED)))));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_GLAZED_TERRACOTTA = BLOCKS.register("daffodil_glazed_terracotta",
             () -> new GlazedTerracottaBlock(blockProperties("daffodil_glazed_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.GLAZED_TERRACOTTA.pick(DyeColor.RED)).requiresCorrectToolForDrops())));
@@ -247,6 +262,8 @@ public class ModBlocks {
             () -> new GlazedTerracottaBlock(blockProperties("scarlet_glazed_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.GLAZED_TERRACOTTA.pick(DyeColor.RED)).requiresCorrectToolForDrops())));
     public static final DeferredHolder<Block, Block> MINT_GREEN_GLAZED_TERRACOTTA = BLOCKS.register("mint_green_glazed_terracotta",
             () -> new GlazedTerracottaBlock(blockProperties("mint_green_glazed_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.GLAZED_TERRACOTTA.pick(DyeColor.RED)).requiresCorrectToolForDrops())));
+    public static final DeferredHolder<Block, Block> CORAL_GLAZED_TERRACOTTA = BLOCKS.register("coral_glazed_terracotta",
+            () -> new GlazedTerracottaBlock(blockProperties("coral_glazed_terracotta", BlockBehaviour.Properties.ofFullCopy(Blocks.GLAZED_TERRACOTTA.pick(DyeColor.RED)).requiresCorrectToolForDrops())));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_CONCRETE = BLOCKS.register("daffodil_concrete",
             () -> new Block(blockProperties("daffodil_concrete", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE.pick(DyeColor.WHITE)).requiresCorrectToolForDrops())));
@@ -258,6 +275,8 @@ public class ModBlocks {
             () -> new Block(blockProperties("scarlet_concrete", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE.pick(DyeColor.WHITE)).requiresCorrectToolForDrops())));
     public static final DeferredHolder<Block, Block> MINT_GREEN_CONCRETE = BLOCKS.register("mint_green_concrete",
             () -> new Block(blockProperties("mint_green_concrete", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE.pick(DyeColor.WHITE)).requiresCorrectToolForDrops())));
+    public static final DeferredHolder<Block, Block> CORAL_CONCRETE = BLOCKS.register("coral_concrete",
+            () -> new Block(blockProperties("coral_concrete", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE.pick(DyeColor.WHITE)).requiresCorrectToolForDrops())));
 
     public static final DeferredHolder<Block, Block> DAFFODIL_CONCRETE_POWDER = BLOCKS.register("daffodil_concrete_powder",
             () -> new ConcretePowderBlock(DAFFODIL_CONCRETE.get(), blockProperties("daffodil_concrete_powder", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE)))));
@@ -269,6 +288,8 @@ public class ModBlocks {
             () -> new ConcretePowderBlock(SCARLET_CONCRETE.get(), blockProperties("scarlet_concrete_powder", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE)))));
     public static final DeferredHolder<Block, Block> MINT_GREEN_CONCRETE_POWDER = BLOCKS.register("mint_green_concrete_powder",
             () -> new ConcretePowderBlock(MINT_GREEN_CONCRETE.get(), blockProperties("mint_green_concrete_powder", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE)))));
+    public static final DeferredHolder<Block, Block> CORAL_CONCRETE_POWDER = BLOCKS.register("coral_concrete_powder",
+            () -> new ConcretePowderBlock(CORAL_CONCRETE.get(), blockProperties("coral_concrete_powder", BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE_POWDER.pick(DyeColor.WHITE)))));
 
     public static final DeferredHolder<Block, Block> PERMAFROST_BLOCK = BLOCKS.register("permafrost_block",
             () -> new AmethystBlock(blockProperties("permafrost_block", BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK))));
@@ -319,6 +340,107 @@ public class ModBlocks {
             () -> new ChargedGlowstoneTorchBlock(blockProperties("charged_glowstone_torch", BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_TORCH))));
     public static final DeferredHolder<Block, Block> CHARGED_GLOWSTONE_WALL_TORCH = BLOCKS.register("charged_glowstone_wall_torch",
             () -> new ChargedGlowstoneWallTorchBlock(blockProperties("charged_glowstone_wall_torch", BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WALL_TORCH))));
+
+    public static final DeferredHolder<Block, Block> BLACKENED_CONDUIT = BLOCKS.register("blackened_conduit",
+            () -> new BlackenedConduitBlock(blockProperties("blackened_conduit", BlockBehaviour.Properties.ofFullCopy(Blocks.CONDUIT))));
+
+    public static final DeferredHolder<Block, Block> DEAD_CARNATION_CORAL_BLOCK = BLOCKS.register("dead_carnation_coral_block",
+            () -> new Block(blockProperties("dead_carnation_coral_block", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_BLOCK))));
+    public static final DeferredHolder<Block, Block> CARNATION_CORAL_BLOCK = BLOCKS.register("carnation_coral_block",
+            () -> new LavaCoralBlock(DEAD_CARNATION_CORAL_BLOCK.get(), blockProperties("carnation_coral_block", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_BLOCK))));
+    public static final DeferredHolder<Block, Block> DEAD_CARNATION_CORAL = BLOCKS.register("dead_carnation_coral",
+            () -> new BaseCoralPlantBlock(blockProperties("dead_carnation_coral", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL))));
+    public static final DeferredHolder<Block, Block> CARNATION_CORAL = BLOCKS.register("carnation_coral",
+            () -> new LavaCoralPlantBlock(DEAD_CARNATION_CORAL.get(), blockProperties("carnation_coral", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL))));
+    public static final DeferredHolder<Block, Block> DEAD_CARNATION_CORAL_FAN = BLOCKS.register("dead_carnation_coral_fan",
+            () -> new BaseCoralFanBlock(blockProperties("dead_carnation_coral_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_FAN))));
+    public static final DeferredHolder<Block, Block> CARNATION_CORAL_FAN = BLOCKS.register("carnation_coral_fan",
+            () -> new LavaCoralFanBlock(DEAD_CARNATION_CORAL_FAN.get(), blockProperties("carnation_coral_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_FAN))));
+    public static final DeferredHolder<Block, Block> DEAD_CARNATION_CORAL_WALL_FAN = BLOCKS.register("dead_carnation_coral_wall_fan",
+            () -> new BaseCoralWallFanBlock(blockProperties("dead_carnation_coral_wall_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_WALL_FAN))));
+    public static final DeferredHolder<Block, Block> CARNATION_CORAL_WALL_FAN = BLOCKS.register("carnation_coral_wall_fan",
+            () -> new LavaCoralWallFanBlock(DEAD_CARNATION_CORAL_WALL_FAN.get(), blockProperties("carnation_coral_wall_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_WALL_FAN))));
+
+    public static final DeferredHolder<Block, Block> DEAD_MONTIPORA_CORAL_BLOCK = BLOCKS.register("dead_montipora_coral_block",
+            () -> new Block(blockProperties("dead_montipora_coral_block", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_BLOCK))));
+    public static final DeferredHolder<Block, Block> MONTIPORA_CORAL_BLOCK = BLOCKS.register("montipora_coral_block",
+            () -> new LavaCoralBlock(DEAD_MONTIPORA_CORAL_BLOCK.get(), blockProperties("montipora_coral_block", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_BLOCK))));
+    public static final DeferredHolder<Block, Block> DEAD_MONTIPORA_CORAL = BLOCKS.register("dead_montipora_coral",
+            () -> new BaseCoralPlantBlock(blockProperties("dead_montipora_coral", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL))));
+    public static final DeferredHolder<Block, Block> MONTIPORA_CORAL = BLOCKS.register("montipora_coral",
+            () -> new LavaCoralPlantBlock(DEAD_MONTIPORA_CORAL.get(), blockProperties("montipora_coral", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL))));
+    public static final DeferredHolder<Block, Block> DEAD_MONTIPORA_CORAL_FAN = BLOCKS.register("dead_montipora_coral_fan",
+            () -> new BaseCoralFanBlock(blockProperties("dead_montipora_coral_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_FAN))));
+    public static final DeferredHolder<Block, Block> MONTIPORA_CORAL_FAN = BLOCKS.register("montipora_coral_fan",
+            () -> new LavaCoralFanBlock(DEAD_MONTIPORA_CORAL_FAN.get(), blockProperties("montipora_coral_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_FAN))));
+    public static final DeferredHolder<Block, Block> DEAD_MONTIPORA_CORAL_WALL_FAN = BLOCKS.register("dead_montipora_coral_wall_fan",
+            () -> new BaseCoralWallFanBlock(blockProperties("dead_montipora_coral_wall_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_WALL_FAN))));
+    public static final DeferredHolder<Block, Block> MONTIPORA_CORAL_WALL_FAN = BLOCKS.register("montipora_coral_wall_fan",
+            () -> new LavaCoralWallFanBlock(DEAD_MONTIPORA_CORAL_WALL_FAN.get(), blockProperties("montipora_coral_wall_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_WALL_FAN))));
+
+    public static final DeferredHolder<Block, Block> DEAD_SEA_WHIP_CORAL_BLOCK = BLOCKS.register("dead_sea_whip_coral_block",
+            () -> new Block(blockProperties("dead_sea_whip_coral_block", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_BLOCK))));
+    public static final DeferredHolder<Block, Block> SEA_WHIP_CORAL_BLOCK = BLOCKS.register("sea_whip_coral_block",
+            () -> new LavaCoralBlock(DEAD_SEA_WHIP_CORAL_BLOCK.get(), blockProperties("sea_whip_coral_block", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_BLOCK))));
+    public static final DeferredHolder<Block, Block> DEAD_SEA_WHIP_CORAL = BLOCKS.register("dead_sea_whip_coral",
+            () -> new BaseCoralPlantBlock(blockProperties("dead_sea_whip_coral", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL))));
+    public static final DeferredHolder<Block, Block> SEA_WHIP_CORAL = BLOCKS.register("sea_whip_coral",
+            () -> new LavaCoralPlantBlock(DEAD_SEA_WHIP_CORAL.get(), blockProperties("sea_whip_coral", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL))));
+    public static final DeferredHolder<Block, Block> DEAD_SEA_WHIP_CORAL_FAN = BLOCKS.register("dead_sea_whip_coral_fan",
+            () -> new BaseCoralFanBlock(blockProperties("dead_sea_whip_coral_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_FAN))));
+    public static final DeferredHolder<Block, Block> SEA_WHIP_CORAL_FAN = BLOCKS.register("sea_whip_coral_fan",
+            () -> new LavaCoralFanBlock(DEAD_SEA_WHIP_CORAL_FAN.get(), blockProperties("sea_whip_coral_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_FAN))));
+    public static final DeferredHolder<Block, Block> DEAD_SEA_WHIP_CORAL_WALL_FAN = BLOCKS.register("dead_sea_whip_coral_wall_fan",
+            () -> new BaseCoralWallFanBlock(blockProperties("dead_sea_whip_coral_wall_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_WALL_FAN))));
+    public static final DeferredHolder<Block, Block> SEA_WHIP_CORAL_WALL_FAN = BLOCKS.register("sea_whip_coral_wall_fan",
+            () -> new LavaCoralWallFanBlock(DEAD_SEA_WHIP_CORAL_WALL_FAN.get(), blockProperties("sea_whip_coral_wall_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_WALL_FAN))));
+
+    public static final DeferredHolder<Block, Block> DEAD_SUN_CORAL_BLOCK = BLOCKS.register("dead_sun_coral_block",
+            () -> new Block(blockProperties("dead_sun_coral_block", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_BLOCK))));
+    public static final DeferredHolder<Block, Block> SUN_CORAL_BLOCK = BLOCKS.register("sun_coral_block",
+            () -> new LavaCoralBlock(DEAD_SUN_CORAL_BLOCK.get(), blockProperties("sun_coral_block", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_BLOCK))));
+    public static final DeferredHolder<Block, Block> DEAD_SUN_CORAL = BLOCKS.register("dead_sun_coral",
+            () -> new BaseCoralPlantBlock(blockProperties("dead_sun_coral", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL))));
+    public static final DeferredHolder<Block, Block> SUN_CORAL = BLOCKS.register("sun_coral",
+            () -> new LavaCoralPlantBlock(DEAD_SUN_CORAL.get(), blockProperties("sun_coral", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL))));
+    public static final DeferredHolder<Block, Block> DEAD_SUN_CORAL_FAN = BLOCKS.register("dead_sun_coral_fan",
+            () -> new BaseCoralFanBlock(blockProperties("dead_sun_coral_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_FAN))));
+    public static final DeferredHolder<Block, Block> SUN_CORAL_FAN = BLOCKS.register("sun_coral_fan",
+            () -> new LavaCoralFanBlock(DEAD_SUN_CORAL_FAN.get(), blockProperties("sun_coral_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_FAN))));
+    public static final DeferredHolder<Block, Block> DEAD_SUN_CORAL_WALL_FAN = BLOCKS.register("dead_sun_coral_wall_fan",
+            () -> new BaseCoralWallFanBlock(blockProperties("dead_sun_coral_wall_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_TUBE_CORAL_WALL_FAN))));
+    public static final DeferredHolder<Block, Block> SUN_CORAL_WALL_FAN = BLOCKS.register("sun_coral_wall_fan",
+            () -> new LavaCoralWallFanBlock(DEAD_SUN_CORAL_WALL_FAN.get(), blockProperties("sun_coral_wall_fan", BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_WALL_FAN))));
+
+    public static final DeferredHolder<Block, Block> DEAD_FIRE_LILY_BLOCK = BLOCKS.register("dead_fire_lily",
+            () -> new FireLilyFlowerBlock(MobEffects.DARKNESS, 5.0F, null,
+                    blockProperties("dead_fire_lily", BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY))));
+    public static final DeferredHolder<Block, Block> CORAL_FIRE_LILY_BLOCK = BLOCKS.register("coral_fire_lily",
+            () -> new FireLilyFlowerBlock(MobEffects.FREEZING, 5.0F, DEAD_FIRE_LILY_BLOCK.get(),
+                    blockProperties("coral_fire_lily", BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY))));
+    public static final DeferredHolder<Block, Block> ORANGE_FIRE_LILY_BLOCK = BLOCKS.register("orange_fire_lily",
+            () -> new FireLilyFlowerBlock(MobEffects.FIRE_RESISTANCE, 5.0F, DEAD_FIRE_LILY_BLOCK.get(),
+                    blockProperties("orange_fire_lily", BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY))
+                            .lightLevel(blockstate -> 7)));
+
+    public static final DeferredHolder<Block, Block> POTTED_DAFFODIL = BLOCKS.register("potted_daffodil_flower",
+            () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, () -> DAFFODIL_BLOCK.get(),
+                    blockProperties("potted_daffodil_flower", BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY))));
+    public static final DeferredHolder<Block, Block> POTTED_HIBISCUS = BLOCKS.register("potted_hibiscus_flower",
+            () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, () -> HIBISCUS_BLOCK.get(),
+                    blockProperties("potted_hibiscus_flower", BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY))));
+    public static final DeferredHolder<Block, Block> POTTED_CORAL_FIRE_LILY = BLOCKS.register("potted_coral_fire_lily",
+            () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, () -> CORAL_FIRE_LILY_BLOCK.get(),
+                    blockProperties("potted_coral_fire_lily", BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY))));
+    public static final DeferredHolder<Block, Block> POTTED_ORANGE_FIRE_LILY = BLOCKS.register("potted_orange_fire_lily",
+            () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, () -> ORANGE_FIRE_LILY_BLOCK.get(),
+                    blockProperties("potted_orange_fire_lily", BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY))));
+    public static final DeferredHolder<Block, Block> POTTED_DEAD_FIRE_LILY = BLOCKS.register("potted_dead_fire_lily",
+            () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, () -> DEAD_FIRE_LILY_BLOCK.get(),
+                    blockProperties("potted_dead_fire_lily", BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY))));
+    public static final DeferredHolder<Block, Block> POTTED_PLUM_SAPLING = BLOCKS.register("potted_plum_sapling",
+            () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, () -> PLUM_SAPLING.get(),
+                    blockProperties("potted_plum_sapling", BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY))));
 
 
     private static BlockBehaviour.Properties blockProperties(String name, BlockBehaviour.Properties properties) {

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "S": "minecraft:stone",
+    "T": "daffodil:charged_glowstone_torch",
+    "Q": "minecraft:quartz"
+  },
+  "pattern": [
+    " T ",
+    "TQT",
+    "SSS"
+  ],
+  "result": {
+    "id": "daffodil:charged_glowstone_comparator"
+  }
+}

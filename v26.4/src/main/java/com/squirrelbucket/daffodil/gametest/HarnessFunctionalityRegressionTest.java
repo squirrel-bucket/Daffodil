@@ -35,6 +35,7 @@ public final class HarnessFunctionalityRegressionTest {
                         assertHarness(helper, ModItems.SCARLET_HARNESS.get(), "scarlet_harness");
                         assertHarness(helper, ModItems.PLUM_HARNESS.get(), "plum_harness");
                         assertHarness(helper, ModItems.MINT_GREEN_HARNESS.get(), "mint_green_harness");
+                        assertHarness(helper, ModItems.CORAL_HARNESS.get(), "coral_harness");
                         helper.succeed();
                     }
                 }, testData);

@@ -46,7 +46,9 @@ public final class FireworkColorRegressionTest {
                         assertColor(helper, ModItems.SCARLET_DYE.get(), CustomDyeColors.SCARLET, false);
                         assertColor(helper, ModItems.PLUM_DYE.get(), CustomDyeColors.PLUM, false);
                         assertColor(helper, ModItems.MINT_GREEN_DYE.get(), CustomDyeColors.MINT_GREEN, false);
+                        assertColor(helper, ModItems.CORAL_DYE.get(), CustomDyeColors.CORAL, false);
                         assertCarrierColorsRemainVanilla(helper);
+                        assertCoralCarrierRemainsVanilla(helper);
                         helper.succeed();
                     }
                 }, testData);
@@ -145,6 +147,16 @@ public final class FireworkColorRegressionTest {
                         && explosion.colors().getInt(8) == (CustomDyeColors.MINT_GREEN.getRgb() & 0x00FFFFFF)
                         && explosion.colors().getInt(9) == VanillaDyeColors.fireworkColor(DyeColor.LIME),
                 "custom colors should not replace vanilla dyes that share their carrier colors");
+    }
+
+    private static void assertCoralCarrierRemainsVanilla(GameTestHelper helper) {
+        ItemStack star = craft(helper, List.of(new ItemStack(Items.GUNPOWDER),
+                new ItemStack(ModItems.CORAL_DYE.get()), new ItemStack(vanillaDye("orange"))));
+        FireworkExplosion explosion = star.get(DataComponents.FIREWORK_EXPLOSION);
+        helper.assertTrue(explosion != null && explosion.colors().size() == 2
+                        && explosion.colors().getInt(0) == (CustomDyeColors.CORAL.getRgb() & 0x00FFFFFF)
+                        && explosion.colors().getInt(1) == VanillaDyeColors.fireworkColor(DyeColor.ORANGE),
+                "Coral's Orange carrier must not replace the vanilla Orange firework color");
     }
 
     private static Item vanillaDye(String color) {

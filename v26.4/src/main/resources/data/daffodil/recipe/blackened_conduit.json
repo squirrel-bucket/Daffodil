@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "minecraft:magma_cream",
+    "H": "daffodil:blackened_heart_of_the_sea"
+  },
+  "pattern": [
+    "MMM",
+    "MHM",
+    "MMM"
+  ],
+  "result": {
+    "id": "daffodil:blackened_conduit",
+    "count": 1
+  }
+}

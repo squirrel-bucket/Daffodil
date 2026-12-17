@@ -22,6 +22,7 @@ public final class CustomSheepWool {
             case SCARLET -> ModItems.SCARLET_WOOL_ITEM.get();
             case PLUM -> ModItems.PLUM_WOOL_ITEM.get();
             case MINT_GREEN -> ModItems.MINT_GREEN_WOOL_ITEM.get();
+            case CORAL -> ModItems.CORAL_WOOL_ITEM.get();
         };
     }
 

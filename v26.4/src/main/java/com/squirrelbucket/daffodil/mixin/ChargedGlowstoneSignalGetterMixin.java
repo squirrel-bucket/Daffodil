@@ -34,7 +34,7 @@ public interface ChargedGlowstoneSignalGetterMixin {
         for (Direction sourceDirection : Direction.values()) {
             BlockPos directSourcePos = sourcePos.relative(sourceDirection);
             BlockState directSource = level.getBlockState(directSourcePos);
-            if (!ChargedGlowstoneSignals.shouldSuppress(directSource, receiver, direction)) {
+            if (!ChargedGlowstoneSignals.shouldSuppress(directSource, receiver, sourceDirection)) {
                 allowedSignal = Math.max(allowedSignal, level.getDirectSignal(directSourcePos, sourceDirection));
             }
         }

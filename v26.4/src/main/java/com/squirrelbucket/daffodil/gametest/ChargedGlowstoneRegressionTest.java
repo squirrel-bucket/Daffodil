@@ -9,14 +9,22 @@ import com.squirrelbucket.daffodil.core.customBlocks.LayeredDustWireBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.BuiltinTestFunctions;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -35,6 +43,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 
 import java.util.List;
+import java.util.Optional;
 
 public final class ChargedGlowstoneRegressionTest {
     private ChargedGlowstoneRegressionTest() {}
@@ -48,6 +57,8 @@ public final class ChargedGlowstoneRegressionTest {
                 data -> new FunctionGameTestInstance(BuiltinTestFunctions.ALWAYS_PASS, data) {
                     @Override
                     public void run(GameTestHelper helper) {
+                        assertCraftingRecipes(helper);
+
                         helper.assertTrue(ModBlocks.CHARGED_GLOWSTONE_WIRE.get() instanceof ChargedGlowstoneWireBlock,
                                 "charged glowstone wire should provide its custom particle behavior");
                         helper.assertTrue(ChargedGlowstoneWireBlock.PARTICLE_COLOR_RGB == 0xFFA100,
@@ -438,5 +449,110 @@ public final class ChargedGlowstoneRegressionTest {
                         });
                     }
                 }, testData);
+    }
+
+    private static void assertCraftingRecipes(GameTestHelper helper) {
+        TagKey<Item> redstoneIngredients = TagKey.create(
+                Registries.ITEM, Identifier.fromNamespaceAndPath("daffodil", "redstone_ingredients"));
+        helper.assertTrue(new ItemStack(Items.REDSTONE).is(redstoneIngredients)
+                        && new ItemStack(ModItems.CHARGED_GLOWSTONE_DUST.get()).is(redstoneIngredients),
+                "the redstone ingredient tag should include vanilla Redstone and Charged Glowstone Dust");
+        assertRecipeAcceptsEitherDust(helper, "dropper", Items.DROPPER, 1, List.of(
+                new ItemStack(Items.COBBLESTONE), new ItemStack(Items.COBBLESTONE), new ItemStack(Items.COBBLESTONE),
+                new ItemStack(Items.COBBLESTONE), ItemStack.EMPTY, new ItemStack(Items.COBBLESTONE),
+                new ItemStack(Items.COBBLESTONE), new ItemStack(Items.REDSTONE), new ItemStack(Items.COBBLESTONE)));
+        assertRecipeAcceptsEitherDust(helper, "target", Items.TARGET, 1, List.of(
+                ItemStack.EMPTY, new ItemStack(Items.REDSTONE), ItemStack.EMPTY,
+                new ItemStack(Items.REDSTONE), new ItemStack(Items.HAY_BLOCK), new ItemStack(Items.REDSTONE),
+                ItemStack.EMPTY, new ItemStack(Items.REDSTONE), ItemStack.EMPTY));
+        assertRecipeAcceptsEitherDust(helper, "dispenser", Items.DISPENSER, 1, List.of(
+                new ItemStack(Items.COBBLESTONE), new ItemStack(Items.COBBLESTONE), new ItemStack(Items.COBBLESTONE),
+                new ItemStack(Items.COBBLESTONE), new ItemStack(Items.BOW), new ItemStack(Items.COBBLESTONE),
+                new ItemStack(Items.COBBLESTONE), new ItemStack(Items.REDSTONE), new ItemStack(Items.COBBLESTONE)));
+        assertRecipeAcceptsEitherDust(helper, "note block", Items.NOTE_BLOCK, 1, List.of(
+                new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.OAK_PLANKS),
+                new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.REDSTONE), new ItemStack(Items.OAK_PLANKS),
+                new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.OAK_PLANKS)));
+        assertRecipeAcceptsEitherDust(helper, "observer", Items.OBSERVER, 1, List.of(
+                new ItemStack(Items.COBBLESTONE), new ItemStack(Items.COBBLESTONE), new ItemStack(Items.COBBLESTONE),
+                new ItemStack(Items.REDSTONE), new ItemStack(Items.REDSTONE), new ItemStack(Items.QUARTZ),
+                new ItemStack(Items.COBBLESTONE), new ItemStack(Items.COBBLESTONE), new ItemStack(Items.COBBLESTONE)));
+        assertRecipeAcceptsEitherDust(helper, "piston", Items.PISTON, 1, List.of(
+                new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.OAK_PLANKS),
+                new ItemStack(Items.COBBLESTONE), new ItemStack(Items.IRON_INGOT), new ItemStack(Items.COBBLESTONE),
+                new ItemStack(Items.COBBLESTONE), new ItemStack(Items.REDSTONE), new ItemStack(Items.COBBLESTONE)));
+
+        String[] copperBlockIds = {
+                "copper_block", "exposed_copper", "weathered_copper", "oxidized_copper",
+                "waxed_copper_block", "waxed_exposed_copper", "waxed_weathered_copper", "waxed_oxidized_copper"
+        };
+        String[] copperBulbIds = {
+                "copper_bulb", "exposed_copper_bulb", "weathered_copper_bulb", "oxidized_copper_bulb",
+                "waxed_copper_bulb", "waxed_exposed_copper_bulb", "waxed_weathered_copper_bulb",
+                "waxed_oxidized_copper_bulb"
+        };
+        String[] bulbNames = {
+                "copper bulb", "exposed copper bulb", "weathered copper bulb", "oxidized copper bulb",
+                "waxed copper bulb", "waxed exposed copper bulb", "waxed weathered copper bulb",
+                "waxed oxidized copper bulb"
+        };
+        for (int i = 0; i < copperBlockIds.length; i++) {
+            Item copperBlock = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(copperBlockIds[i]));
+            Item copperBulb = BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(copperBulbIds[i]));
+            assertRecipeAcceptsEitherDust(helper, bulbNames[i], copperBulb, 4, List.of(
+                    ItemStack.EMPTY, new ItemStack(copperBlock), ItemStack.EMPTY,
+                    new ItemStack(copperBlock), new ItemStack(Items.BLAZE_ROD), new ItemStack(copperBlock),
+                    ItemStack.EMPTY, new ItemStack(Items.REDSTONE), ItemStack.EMPTY));
+        }
+
+        CraftingInput unpackInput = CraftingInput.of(1, 1,
+                List.of(new ItemStack(ModItems.CHARGED_GLOWSTONE_BLOCK_ITEM.get())));
+        Optional<RecipeHolder<CraftingRecipe>> unpackRecipe = helper.getLevel().recipeAccess()
+                .getRecipeFor(RecipeType.CRAFTING, unpackInput, helper.getLevel());
+        ItemStack unpackedDust = unpackRecipe.map(holder -> holder.value().assemble(unpackInput)).orElse(ItemStack.EMPTY);
+        helper.assertTrue(unpackedDust.is(ModItems.CHARGED_GLOWSTONE_DUST.get()) && unpackedDust.getCount() == 9,
+                "one Charged Glowstone Block should craft into nine Charged Glowstone Dust");
+    }
+
+    private static void assertRecipeAcceptsEitherDust(
+            GameTestHelper helper, String recipeName, Item expected, int expectedCount, List<ItemStack> redstoneGrid) {
+        List<ItemStack> chargedDustGrid = redstoneGrid.stream()
+                .map(stack -> stack.is(Items.REDSTONE)
+                        ? new ItemStack(ModItems.CHARGED_GLOWSTONE_DUST.get())
+                        : stack)
+                .toList();
+        int redstoneCount = (int) redstoneGrid.stream().filter(stack -> stack.is(Items.REDSTONE)).count();
+        long chargedDustCount = chargedDustGrid.stream()
+                .filter(stack -> stack.is(ModItems.CHARGED_GLOWSTONE_DUST.get()))
+                .count();
+        helper.assertTrue(chargedDustCount == redstoneCount,
+                recipeName + " test input should replace every redstone with Charged Glowstone Dust");
+        Optional<RecipeHolder<CraftingRecipe>> vanillaRecipe = findCraftingRecipe(helper, redstoneGrid);
+        Optional<RecipeHolder<CraftingRecipe>> chargedDustRecipe = findCraftingRecipe(helper, chargedDustGrid);
+        String vanillaRecipeId = vanillaRecipe.map(recipe -> recipe.id().toString()).orElse("missing");
+        String chargedDustRecipeId = chargedDustRecipe.map(recipe -> recipe.id().toString()).orElse("missing");
+        helper.assertTrue(vanillaRecipe.isPresent() && chargedDustRecipe.isPresent()
+                        && vanillaRecipe.get().id().equals(chargedDustRecipe.get().id()),
+                recipeName + " should use one vanilla recipe for redstone and Charged Glowstone Dust; found "
+                        + vanillaRecipeId + " and " + chargedDustRecipeId);
+        assertCraftingOutput(helper, recipeName + " should accept Charged Glowstone Dust", expected, expectedCount,
+                chargedDustGrid);
+        assertCraftingOutput(helper, recipeName + " should still accept redstone", expected, expectedCount, redstoneGrid);
+    }
+
+    private static Optional<RecipeHolder<CraftingRecipe>> findCraftingRecipe(
+            GameTestHelper helper, List<ItemStack> grid) {
+        CraftingInput input = CraftingInput.of(3, 3, grid);
+        return helper.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel());
+    }
+
+    private static void assertCraftingOutput(
+            GameTestHelper helper, String description, Item expected, int expectedCount, List<ItemStack> grid) {
+        CraftingInput input = CraftingInput.of(3, 3, grid);
+        Optional<RecipeHolder<CraftingRecipe>> recipe = helper.getLevel().recipeAccess()
+                .getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel());
+        ItemStack result = recipe.map(holder -> holder.value().assemble(input)).orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(expected) && result.getCount() == expectedCount,
+                description + "; expected " + expected + " x" + expectedCount + ", got " + result);
     }
 }

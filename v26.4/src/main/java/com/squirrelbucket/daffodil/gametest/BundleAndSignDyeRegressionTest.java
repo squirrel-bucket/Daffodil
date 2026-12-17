@@ -51,9 +51,11 @@ public final class BundleAndSignDyeRegressionTest {
 
     private static void assertBundleRecipes(GameTestHelper helper) {
         List<Item> dyeItems = List.of(ModItems.DAFFODIL_DYE.get(), ModItems.BURGUNDY_DYE.get(),
-                ModItems.SCARLET_DYE.get(), ModItems.PLUM_DYE.get(), ModItems.MINT_GREEN_DYE.get());
+                ModItems.SCARLET_DYE.get(), ModItems.PLUM_DYE.get(), ModItems.MINT_GREEN_DYE.get(),
+                ModItems.CORAL_DYE.get());
         List<Item> bundleItems = List.of(ModItems.DAFFODIL_BUNDLE.get(), ModItems.BURGUNDY_BUNDLE.get(),
-                ModItems.SCARLET_BUNDLE.get(), ModItems.PLUM_BUNDLE.get(), ModItems.MINT_GREEN_BUNDLE.get());
+                ModItems.SCARLET_BUNDLE.get(), ModItems.PLUM_BUNDLE.get(), ModItems.MINT_GREEN_BUNDLE.get(),
+                ModItems.CORAL_BUNDLE.get());
         for (int i = 0; i < COLORS.length; i++) {
             Item bundleItem = bundleItems.get(i);
             Item dyeItem = dyeItems.get(i);
@@ -113,6 +115,7 @@ public final class BundleAndSignDyeRegressionTest {
             case SCARLET -> ModItems.SCARLET_DYE.get();
             case PLUM -> ModItems.PLUM_DYE.get();
             case MINT_GREEN -> ModItems.MINT_GREEN_DYE.get();
+            case CORAL -> ModItems.CORAL_DYE.get();
         };
     }
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "copper_bulb",
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "C": "minecraft:oxidized_copper",
+    "R": "#daffodil:redstone_ingredients"
+  },
+  "pattern": [" C ", "CBC", " R "],
+  "result": {"count": 4, "id": "minecraft:oxidized_copper_bulb"}
+}

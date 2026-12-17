@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "minecraft:cobblestone",
+    "R": "#daffodil:redstone_ingredients",
+    "X": "minecraft:bow"
+  },
+  "pattern": ["###", "#X#", "#R#"],
+  "result": {"id": "minecraft:dispenser"}
+}

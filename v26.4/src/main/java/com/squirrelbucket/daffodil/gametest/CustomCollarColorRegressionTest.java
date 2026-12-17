@@ -90,6 +90,23 @@ public final class CustomCollarColorRegressionTest {
                                         && ((CustomCollarColorAccess) cat).daffodil$getCustomCollarColor() == -1
                                         && limeDye.isEmpty(),
                                 "Vanilla Lime should replace the Mint Green custom collar color");
+
+                        ItemStack coralDye = new ItemStack(ModItems.CORAL_DYE.get());
+                        player.setItemInHand(InteractionHand.MAIN_HAND, coralDye);
+                        helper.assertTrue(cat.mobInteract(player, InteractionHand.MAIN_HAND) == InteractionResult.SUCCESS
+                                        && cat.getCollarColor() == DyeColor.ORANGE
+                                        && ((CustomCollarColorAccess) cat).daffodil$getCustomCollarColor()
+                                        == CustomDyeColors.CORAL.getRgb()
+                                        && coralDye.isEmpty(),
+                                "Coral should dye a cat collar and store its custom RGB");
+                        ItemStack orangeDye = new ItemStack(
+                                BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("orange_dye")));
+                        player.setItemInHand(InteractionHand.MAIN_HAND, orangeDye);
+                        helper.assertTrue(cat.mobInteract(player, InteractionHand.MAIN_HAND) == InteractionResult.SUCCESS
+                                        && cat.getCollarColor() == DyeColor.ORANGE
+                                        && ((CustomCollarColorAccess) cat).daffodil$getCustomCollarColor() == -1
+                                        && orangeDye.isEmpty(),
+                                "Vanilla Orange should replace the Coral custom collar color");
                         helper.succeed();
                     }
                 }, testData);

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "daffodil:daffodil_banner",
+    "daffodil:daffodil_wall_banner",
+    "daffodil:burgundy_banner",
+    "daffodil:burgundy_wall_banner",
+    "daffodil:scarlet_banner",
+    "daffodil:scarlet_wall_banner",
+    "daffodil:plum_banner",
+    "daffodil:plum_wall_banner",
+    "daffodil:mint_green_banner",
+    "daffodil:mint_green_wall_banner",
+    "daffodil:coral_banner",
+    "daffodil:coral_wall_banner"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "daffodil:charged_glowstone_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "daffodil:charged_glowstone_dust"
+  }
+}

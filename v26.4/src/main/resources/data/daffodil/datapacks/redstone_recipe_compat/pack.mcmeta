@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "description": {
+      "text": "Daffodil redstone recipe compatibility"
+    },
+    "min_format": 129,
+    "max_format": 129
+  }
+}

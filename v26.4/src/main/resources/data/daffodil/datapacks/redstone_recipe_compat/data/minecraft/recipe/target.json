@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "H": "minecraft:hay_block",
+    "R": "#daffodil:redstone_ingredients"
+  },
+  "pattern": [" R ", "RHR", " R "],
+  "result": {"id": "minecraft:target"}
+}

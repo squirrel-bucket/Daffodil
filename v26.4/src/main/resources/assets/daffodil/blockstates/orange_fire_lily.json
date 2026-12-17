@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lava_logged=false": {
+      "model": "daffodil:block/orange_fire_lily"
+    },
+    "lava_logged=true": {
+      "model": "daffodil:block/orange_fire_lily"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "daffodil:entity/blackened_conduit/open_eye",
+      "sprite": "daffodil:blackened_conduit_open_eye"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "daffodil:entity/blackened_conduit/closed_eye",
+      "sprite": "daffodil:blackened_conduit_closed_eye"
+    }
+  ]
+}

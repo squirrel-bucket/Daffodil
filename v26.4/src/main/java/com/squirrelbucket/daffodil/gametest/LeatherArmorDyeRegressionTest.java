@@ -48,6 +48,8 @@ public final class LeatherArmorDyeRegressionTest {
                                 Items.LEATHER_BOOTS);
                         assertCustomColor(helper, ModItems.MINT_GREEN_DYE.get(), CustomDyeColors.MINT_GREEN,
                                 Items.LEATHER_HORSE_ARMOR);
+                        assertCustomColor(helper, ModItems.CORAL_DYE.get(), CustomDyeColors.CORAL,
+                                Items.LEATHER_HELMET);
                         assertMixedCustomAndVanillaDyes(helper);
                         assertExistingDyeColorIsPreservedInMix(helper);
                         assertVanillaDyeColorIsUnchanged(helper);

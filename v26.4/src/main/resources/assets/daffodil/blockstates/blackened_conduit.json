@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "waterlogged=false,lava_logged=false": {
+      "model": "daffodil:block/blackened_conduit"
+    },
+    "waterlogged=true,lava_logged=false": {
+      "model": "daffodil:block/blackened_conduit"
+    },
+    "waterlogged=false,lava_logged=true": {
+      "model": "daffodil:block/blackened_conduit"
+    },
+    "waterlogged=true,lava_logged=true": {
+      "model": "daffodil:block/blackened_conduit"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:redstone",
+    "daffodil:charged_glowstone_dust"
+  ]
+}

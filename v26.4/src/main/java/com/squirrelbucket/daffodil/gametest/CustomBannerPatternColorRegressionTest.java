@@ -47,6 +47,10 @@ public final class CustomBannerPatternColorRegressionTest {
                                         && ((CustomBannerColorProvider) ModBlocks.MINT_GREEN_BANNER.get()).getBannerColor()
                                         == CustomDyeColors.MINT_GREEN,
                                 "The Mint Green banner base should use the custom RGB color");
+                        helper.assertTrue(CustomDyeColors.CORAL.getRgb() == 0xFFED4A2D
+                                        && ((CustomBannerColorProvider) ModBlocks.CORAL_BANNER.get()).getBannerColor()
+                                        == CustomDyeColors.CORAL,
+                                "The Coral banner base should use the custom RGB color");
                         helper.assertTrue(CustomBannerPatternColors.renderColor(DyeColor.YELLOW,
                                         CustomBannerPatternColors.NO_CUSTOM_COLOR) == VanillaDyeColors.textureDiffuseColor(DyeColor.YELLOW),
                                 "Vanilla yellow banner patterns must not render as Daffodil");
@@ -96,6 +100,11 @@ public final class CustomBannerPatternColorRegressionTest {
                                 CustomDyeColors.MINT_GREEN);
                         helper.assertTrue(mintGradientTooltip.getString().equals("Mint Green Gradient"),
                                 "A loom base-pattern tooltip should show Mint Green instead of its Lime carrier");
+                        Component coralGradientTooltip = CustomBannerPatternColors.describeLoomPattern(
+                                Component.translatable("block.minecraft.banner.gradient.orange"), DyeColor.ORANGE,
+                                CustomDyeColors.CORAL);
+                        helper.assertTrue(coralGradientTooltip.getString().equals("Coral Gradient"),
+                                "A loom base-pattern tooltip should show Coral instead of its Orange carrier");
                         helper.succeed();
                     }
                 }, testData);

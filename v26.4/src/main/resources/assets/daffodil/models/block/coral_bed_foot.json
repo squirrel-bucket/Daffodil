@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/template_bed_foot","textures":{"east":"daffodil:block/coral_bed_bed_foot_east","south":"daffodil:block/coral_bed_bed_foot_south","west":"daffodil:block/coral_bed_bed_foot_west","up":"daffodil:block/coral_bed_bed_foot_up","down":"daffodil:block/coral_bed_bed_down","particle":"daffodil:block/coral_wool"}}

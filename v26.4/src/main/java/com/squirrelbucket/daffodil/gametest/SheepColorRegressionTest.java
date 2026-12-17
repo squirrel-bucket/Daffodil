@@ -117,6 +117,29 @@ public final class SheepColorRegressionTest {
                         helper.assertTrue(mintGreenSheep.isSheared() && mintGreenWool >= 1 && mintGreenWool <= 3,
                                 "A Mint Green sheep should shear one to three Mint Green wool");
 
+                        Sheep coralSheep = helper.spawn(EntityTypes.SHEEP, 6, 1, 1);
+                        ItemStack coralDye = new ItemStack(ModItems.CORAL_DYE.get());
+                        helper.assertTrue(interact(player, coralSheep, coralDye) == InteractionResult.SUCCESS
+                                        && coralSheep.getColor() == DyeColor.ORANGE
+                                        && ((CustomWoolColorAccess) coralSheep).daffodil$getCustomWoolColor()
+                                        == CustomDyeColors.CORAL.getRgb(),
+                                "Coral dye should set the custom RGB and Orange carrier on sheep");
+                        helper.assertTrue(com.squirrelbucket.daffodil.core.CustomSheepWool.getWoolItem(
+                                        CustomDyeColors.CORAL.getRgb()) == ModItems.CORAL_WOOL_ITEM.get(),
+                                "A Coral sheep should map to Coral wool");
+                        ItemStack orangeDye = new ItemStack(
+                                BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("orange_dye")));
+                        helper.assertTrue(interact(player, coralSheep, orangeDye) == InteractionResult.SUCCESS
+                                        && coralSheep.getColor() == DyeColor.ORANGE
+                                        && ((CustomWoolColorAccess) coralSheep).daffodil$getCustomWoolColor() == -1
+                                        && orangeDye.isEmpty(),
+                                "Vanilla Orange dye should replace Coral despite sharing its carrier color");
+                        interact(player, coralSheep, new ItemStack(ModItems.CORAL_DYE.get()));
+                        coralSheep.shear(helper.getLevel(), SoundSource.PLAYERS, ItemStack.EMPTY);
+                        int coralWool = countDrops(helper, coralSheep, ModItems.CORAL_WOOL_ITEM.get());
+                        helper.assertTrue(coralSheep.isSheared() && coralWool >= 1 && coralWool <= 3,
+                                "A Coral sheep should shear one to three Coral wool");
+
                         sheep.shear(helper.getLevel(), SoundSource.PLAYERS, ItemStack.EMPTY);
                         helper.assertTrue(sheep.isSheared(), "Shearing should leave the sheep sheared");
                         helper.assertTrue(((CustomWoolColorAccess) sheep).daffodil$getCustomWoolColor()
